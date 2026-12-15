@@ -52,67 +52,98 @@ img {
 }
 
 /* ==========================================================================
-   SHARED TOP DEMO FLOW BAR (ALL 3 PAGES)
+   FLOATING HAMBURGER DEMO MENU (ALL 3 PAGES)
    ========================================================================== */
-.demo-bar {
-  position: sticky;
-  top: 0;
-  z-index: 90;
+.demo-fab {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 200;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
   background: #00243C;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   color: #FFFFFF;
-  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 26px rgba(0, 20, 35, 0.34);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
 }
 
-.demo-bar__inner {
-  max-width: 1280px;
-  margin: 0 auto;
+.demo-fab:hover {
+  transform: translateY(-2px);
+  border-color: var(--rah-cyan);
+  background: #003152;
+}
+
+.demo-drawer {
+  position: fixed;
+  left: 16px;
+  bottom: 72px;
+  z-index: 200;
+  width: 310px;
+  max-width: calc(100vw - 32px);
+  background: #00243C;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 18px 44px rgba(0, 20, 35, 0.38);
+}
+
+.demo-drawer__section + .demo-drawer__section {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.demo-drawer__label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8FD8F5;
+  margin-bottom: 8px;
+}
+
+.demo-drawer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.demo-drawer__link {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.demo-steps {
-  display: flex;
-  align-items: center;
   gap: 8px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  flex-wrap: wrap;
-}
-
-.demo-step a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 11.5px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   transition: all 140ms ease;
 }
 
-.demo-step a:hover {
+.demo-drawer__link:hover {
   color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: rgba(255, 255, 255, 0.4);
   background: rgba(255, 255, 255, 0.08);
 }
 
-.demo-step--active a {
+.demo-drawer__link.is-active {
   background: var(--rah-cyan);
   border-color: var(--rah-cyan);
   color: #00243C;
 }
 
-.demo-step--active a:hover {
+.demo-drawer__link.is-active:hover {
   background: #1CB9F0;
   color: #00243C;
 }
@@ -131,20 +162,15 @@ img {
   color: #FFFFFF;
 }
 
-.demo-step--active .demo-count-pill {
+.demo-drawer__link.is-active .demo-count-pill {
   background: #00243C;
   color: #FFFFFF;
 }
 
-.demo-bar__controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
 .demo-pill-group {
-  display: inline-flex;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
@@ -158,9 +184,10 @@ img {
   font-family: var(--font-ui);
   font-size: 11.5px;
   font-weight: 700;
-  padding: 5px 12px;
+  padding: 6px 10px;
   border-radius: 999px;
   cursor: pointer;
+  text-align: center;
   transition: all 140ms ease;
 }
 
@@ -173,59 +200,23 @@ img {
   color: var(--rah-navy);
 }
 
+.demo-drawer__persona {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.demo-drawer__persona strong {
+  color: #FFFFFF;
+}
+
 /* ==========================================================================
    PAGE 1: DOCTOR'S FACEBOOK / INSTAGRAM FEED ("IN THE WILD")
    ========================================================================== */
 .wild-page {
   background: var(--fb-bg);
-  min-height: calc(100vh - 50px);
-}
-
-.wild-context-strip {
-  background: #FFFFFF;
-  border-bottom: 1px solid #DDE3EA;
-  padding: 8px 16px;
-}
-
-.wild-context-strip__inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: nowrap;
-}
-
-.wild-context-strip__copy {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.wild-context-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #E8F6FC;
-  color: var(--rah-navy);
-  border: 1px solid #B7E2F4;
-  border-radius: 999px;
-  padding: 4px 11px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.wild-context-text {
-  font-size: 13.5px;
-  color: #334E68;
-}
-
-.wild-context-text strong {
-  color: var(--rah-navy);
+  min-height: 100vh;
 }
 
 /* Facebook Desktop Shell */
@@ -1796,7 +1787,7 @@ img {
    ========================================================================== */
 .outlook-page {
   background: var(--outlook-bg);
-  min-height: calc(100vh - 50px);
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
@@ -1923,7 +1914,7 @@ img {
   flex: 1;
   display: grid;
   grid-template-columns: 215px 330px minmax(0, 1fr);
-  min-height: calc(100vh - 146px);
+  min-height: calc(100vh - 96px);
 }
 
 /* Outlook Left Folder Rail */

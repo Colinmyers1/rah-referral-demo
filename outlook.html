@@ -8,34 +8,46 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body class="outlook-page">
-  <!-- SHARED DEMO FLOW BAR -->
-  <nav class="demo-bar" aria-label="Demo Navigation">
-    <div class="demo-bar__inner">
-      <ol class="demo-steps">
-        <li class="demo-step">
-          <a href="/">1. Doctor’s Feed (In the Wild)</a>
-        </li>
-        <li class="demo-step">
-          <a href="/refer">2. Referral Landing Page</a>
-        </li>
-        <li class="demo-step demo-step--active">
-          <a href="/outlook">
-            3. Outlook Email
-            <span class="demo-count-pill" id="nav-lead-count">2</span>
-          </a>
-        </li>
-      </ol>
+  <!-- FLOATING HAMBURGER DEMO MENU -->
+  <button
+    type="button"
+    class="demo-fab"
+    id="demo-menu-toggle"
+    aria-label="Open demo menu"
+    aria-expanded="false"
+    aria-controls="demo-menu-drawer"
+  >
+    <svg id="demo-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+    </svg>
+    <svg id="demo-icon-close" hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+    </svg>
+  </button>
 
-      <div class="demo-bar__controls">
-        <a href="/refer" class="demo-pill-btn is-active" style="text-decoration: none;">
-          + Submit Another Lead Form
+  <aside id="demo-menu-drawer" class="demo-drawer" hidden aria-label="Demo Navigation">
+    <div class="demo-drawer__section">
+      <div class="demo-drawer__label">Demo Pages</div>
+      <div class="demo-drawer__links">
+        <a href="/" class="demo-drawer__link">1. Doctor’s Feed (In the Wild)</a>
+        <a href="/refer" class="demo-drawer__link">2. Referral Landing Page</a>
+        <a href="/outlook" class="demo-drawer__link is-active">
+          <span>3. Outlook Email</span>
+          <span class="demo-count-pill" id="nav-lead-count">2</span>
         </a>
       </div>
     </div>
-  </nav>
+
+    <div class="demo-drawer__section">
+      <div class="demo-drawer__label">Quick Action</div>
+      <a href="/refer" class="demo-drawer__link is-active" style="justify-content: center;">
+        + Submit Another Lead Form
+      </a>
+    </div>
+  </aside>
 
   <!-- MICROSOFT OUTLOOK TOP HEADER BAR -->
   <header class="outlook-topbar" aria-label="Microsoft Outlook Header">
@@ -311,6 +323,42 @@
         } else {
           showToast('Summary ready for ' + c.referringName);
         }
+      });
+
+      const menuToggle = document.getElementById('demo-menu-toggle');
+      const menuDrawer = document.getElementById('demo-menu-drawer');
+      const iconOpen = document.getElementById('demo-icon-open');
+      const iconClose = document.getElementById('demo-icon-close');
+
+      function setMenuOpen(open) {
+        menuDrawer.hidden = !open;
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        iconOpen.hidden = open;
+        iconClose.hidden = !open;
+      }
+
+      menuToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setMenuOpen(menuDrawer.hidden);
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!menuDrawer.hidden && !menuDrawer.contains(e.target) && !menuToggle.contains(e.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menuDrawer.hidden) {
+          setMenuOpen(false);
+          menuToggle.focus();
+        }
+      });
+
+      menuDrawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
       });
 
       render();
