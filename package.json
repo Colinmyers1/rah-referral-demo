@@ -1,0 +1,9 @@
+{
+  "name": "rah-referral-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Radiology Associates of Hollywood (RAH) 3-page Physician Referral Demo: Doctor Facebook/Instagram Feed, Targeted GAE & UAE Landing Page, and Outlook Referral Inbox Mockup.",
+  "scripts": {
+    "dev": "npx --yes serve . -l 3010"
+  }
+}

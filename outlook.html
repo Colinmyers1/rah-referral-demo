@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3. Outlook Referral Inbox Mockup | Radiology Associates of Hollywood</title>
+  <meta name="description" content="Microsoft Outlook inbox mockup showing captured physician referral inquiries from the RAH GAE and UAE / UFE landing page." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="outlook-page">
+  <!-- SHARED DEMO FLOW BAR -->
+  <nav class="demo-bar" aria-label="Demo Navigation">
+    <div class="demo-bar__inner">
+      <ol class="demo-steps">
+        <li class="demo-step">
+          <a href="/">1. Doctor’s Feed (In the Wild)</a>
+        </li>
+        <li class="demo-step">
+          <a href="/refer">2. Referral Landing Page</a>
+        </li>
+        <li class="demo-step demo-step--active">
+          <a href="/outlook">
+            3. Outlook Email
+            <span class="demo-count-pill" id="nav-lead-count">2</span>
+          </a>
+        </li>
+      </ol>
+
+      <div class="demo-bar__controls">
+        <a href="/refer" class="demo-pill-btn is-active" style="text-decoration: none;">
+          + Submit Another Lead Form
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MICROSOFT OUTLOOK TOP HEADER BAR -->
+  <header class="outlook-topbar" aria-label="Microsoft Outlook Header">
+    <div class="outlook-topbar__brand">
+      <div class="outlook-waffle" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      <span>Outlook</span>
+    </div>
+
+    <div class="outlook-search" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+      </svg>
+      <span>Search referrals, physicians, or practices</span>
+    </div>
+
+    <div class="outlook-account">
+      <span style="opacity: 0.9;">ir-referrals@rahrad.com</span>
+      <div class="outlook-avatar" title="RAH Referral Coordinator">RC</div>
+    </div>
+  </header>
+
+  <!-- OUTLOOK COMMAND RIBBON -->
+  <div class="outlook-ribbon" role="toolbar" aria-label="Outlook Actions">
+    <div class="outlook-ribbon__actions">
+      <button type="button" class="outlook-btn outlook-btn--primary" id="btn-mark-scheduled">
+        ✓ Mark Callback Scheduled
+      </button>
+      <a href="tel:+19545550182" class="outlook-btn" id="btn-ribbon-call">
+        Call Referring Office
+      </a>
+      <button type="button" class="outlook-btn" id="btn-copy-summary">
+        Copy Referral Summary
+      </button>
+    </div>
+
+    <div class="outlook-ribbon__actions">
+      <a href="/refer?service=gae" class="outlook-btn">Test GAE Form</a>
+      <a href="/refer?service=uae" class="outlook-btn">Test UAE Form</a>
+    </div>
+  </div>
+
+  <!-- OUTLOOK 3-PANE WORKSPACE -->
+  <main class="outlook-workspace">
+    <!-- LEFT FOLDER RAIL -->
+    <aside class="outlook-folders" aria-label="Outlook Mail Folders">
+      <div class="outlook-folder-heading">Favorites</div>
+      <div class="outlook-folder-item is-active">
+        <span>Inbox</span>
+        <span id="folder-unread-count">2</span>
+      </div>
+      <div class="outlook-folder-item outlook-folder-item--muted">
+        <span>Physician Referrals</span>
+        <span id="folder-total-count">2</span>
+      </div>
+      <div class="outlook-folder-item outlook-folder-item--muted">
+        <span>Sent Items</span>
+        <span></span>
+      </div>
+      <div class="outlook-folder-item outlook-folder-item--muted">
+        <span>Drafts</span>
+        <span>1</span>
+      </div>
+
+      <div class="outlook-folder-heading" style="margin-top: 18px;">Folders</div>
+      <div class="outlook-folder-item outlook-folder-item--muted">
+        <span>GAE · Ortho Referrals</span>
+        <span></span>
+      </div>
+      <div class="outlook-folder-item outlook-folder-item--muted">
+        <span>UAE · OB/GYN Referrals</span>
+        <span></span>
+      </div>
+      <div class="outlook-folder-item outlook-folder-item--muted">
+        <span>Archive</span>
+        <span></span>
+      </div>
+    </aside>
+
+    <!-- MIDDLE MESSAGE LIST -->
+    <section class="outlook-list" aria-label="Inbox Messages">
+      <div class="outlook-list-head">
+        <span>Focused</span>
+        <span class="outlook-list-filter">By Date ↓</span>
+      </div>
+
+      <div id="outlook-message-list"></div>
+
+      <!-- AMBIENT MUTED BACKGROUND HOSPITAL EMAILS -->
+      <div class="outlook-msg outlook-msg--ambient" aria-hidden="true">
+        <div class="outlook-msg__top">
+          <span class="outlook-msg__sender">Memorial Regional IR Scheduling</span>
+          <span class="outlook-msg__time">Yesterday</span>
+        </div>
+        <div class="outlook-msg__subject">Angiography Suite Block Schedule — Next Week</div>
+        <div class="outlook-msg__preview">Updated outpatient consultation blocks for Pembroke Pines IR office...</div>
+      </div>
+
+      <div class="outlook-msg outlook-msg--ambient" aria-hidden="true">
+        <div class="outlook-msg__top">
+          <span class="outlook-msg__sender">RAH Operations Desk</span>
+          <span class="outlook-msg__time">Mon</span>
+        </div>
+        <div class="outlook-msg__subject">Weekly Subspecialty Turnaround Summary (DR &amp; IR)</div>
+        <div class="outlook-msg__preview">All 6 Memorial Healthcare System hospitals &amp; affiliated PET centers...</div>
+      </div>
+    </section>
+
+    <!-- RIGHT READING PANE -->
+    <section class="outlook-reading" aria-label="Selected Referral Email">
+      <article class="outlook-mail-card" id="reading-pane"></article>
+    </section>
+  </main>
+
+  <div id="toast-box" class="rah-toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const DEMO = window.RAH_DEMO;
+      let leads = DEMO.getLeads();
+      const requestedId = DEMO.getQueryParam('lead');
+      let selectedId = (requestedId && leads.some(function (l) { return l.id === requestedId; }))
+        ? requestedId
+        : leads[0].id;
+
+      function showToast(msg) {
+        const el = document.getElementById('toast-box');
+        el.textContent = msg;
+        el.hidden = false;
+        window.clearTimeout(showToast._t);
+        showToast._t = window.setTimeout(function () {
+          el.hidden = true;
+        }, 3200);
+      }
+
+      function getSelectedLead() {
+        return leads.find(function (l) { return l.id === selectedId; }) || leads[0];
+      }
+
+      function render() {
+        const current = getSelectedLead();
+        const unreadCount = leads.filter(function (l) { return l.unread; }).length;
+
+        document.getElementById('nav-lead-count').textContent = String(leads.length);
+        document.getElementById('folder-unread-count').textContent = String(unreadCount || leads.length);
+        document.getElementById('folder-total-count').textContent = String(leads.length);
+
+        const callBtn = document.getElementById('btn-ribbon-call');
+        callBtn.href = 'tel:' + current.officePhone.replace(/[^+\d]/g, '');
+
+        // Render Message List
+        const listEl = document.getElementById('outlook-message-list');
+        listEl.innerHTML = leads.map(function (lead) {
+          const isSelected = lead.id === current.id;
+          const classes =
+            'outlook-msg' +
+            (isSelected ? ' is-selected' : '') +
+            (lead.unread ? ' outlook-msg--unread' : '');
+
+          return (
+            '<button type="button" class="' + classes + '" data-lead-id="' + DEMO.escapeHtml(lead.id) + '">' +
+              '<div class="outlook-msg__top">' +
+                '<span class="outlook-msg__sender">' +
+                  (lead.unread ? '<span class="outlook-unread-dot" aria-hidden="true"></span>' : '') +
+                  '<span>' + DEMO.escapeHtml(lead.referringName) + '</span>' +
+                '</span>' +
+                '<span class="outlook-msg__time">' + DEMO.escapeHtml(lead.createdAt) + '</span>' +
+              '</div>' +
+              '<div class="outlook-msg__subject">[New Referral] ' + DEMO.escapeHtml(lead.conditionLabel) + '</div>' +
+              '<div class="outlook-msg__preview">' + DEMO.escapeHtml(lead.practiceName) + ' · ' + DEMO.escapeHtml(lead.officePhone) + '</div>' +
+              (lead.isLiveSubmission ? '<span class="outlook-new-tag">Captured From Form</span>' : '') +
+            '</button>'
+          );
+        }).join('');
+
+        listEl.querySelectorAll('[data-lead-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedId = btn.getAttribute('data-lead-id');
+            leads = DEMO.markLeadRead(selectedId);
+            render();
+          });
+        });
+
+        // Render Reading Pane
+        const isScheduled = current.status === 'Callback Scheduled';
+        const phoneHref = 'tel:' + current.officePhone.replace(/[^+\d]/g, '');
+        const mailHref = 'mailto:' + encodeURIComponent(current.workEmail) +
+          '?subject=' + encodeURIComponent('RAH Physician Referral Follow-Up — ' + current.conditionLabel);
+
+        document.getElementById('reading-pane').innerHTML =
+          '<div class="outlook-mail-subject">' +
+            '<h1>[New Physician Referral] ' + DEMO.escapeHtml(current.conditionLabel) + ' — ' + DEMO.escapeHtml(current.referringName) + '</h1>' +
+            '<span class="outlook-status-badge' + (isScheduled ? ' outlook-status-badge--done' : '') + '">' + DEMO.escapeHtml(current.status) + '</span>' +
+          '</div>' +
+
+          '<div class="outlook-mail-meta">' +
+            '<div class="outlook-sender-block">' +
+              '<div class="outlook-sender-circle">' +
+                '<img src="assets/rah-icon.png" alt="RAH" width="28" height="28" />' +
+              '</div>' +
+              '<div>' +
+                '<div class="outlook-sender-name">RAH Physician Referral Hub &lt;referrals@rahrad.com&gt;</div>' +
+                '<div class="outlook-sender-sub">To: RAH Referral Coordinator &lt;ir-referrals@rahrad.com&gt; · Ref ID: ' + DEMO.escapeHtml(current.id) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="outlook-sender-sub">' + DEMO.escapeHtml(current.createdAt) + '</div>' +
+          '</div>' +
+
+          '<div class="outlook-email-body">' +
+            '<div class="rah-email-template">' +
+              '<div class="rah-email-template__head">' +
+                '<img src="assets/rah-logo.png" alt="Radiology Associates of Hollywood" />' +
+                '<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #00658A;">Physician Callback Request</span>' +
+              '</div>' +
+
+              '<div class="rah-email-template__body">' +
+                '<p class="rah-email-intro">' +
+                  'A referring physician office has requested a callback from Radiology Associates of Hollywood for <strong>' + DEMO.escapeHtml(current.conditionLabel) + '</strong>. Please contact the office using the verified practice details below.' +
+                '</p>' +
+
+                '<table class="rah-email-table" aria-label="Captured Referral Information">' +
+                  '<tbody>' +
+                    '<tr><th>Referring Physician</th><td>' + DEMO.escapeHtml(current.referringName) + '</td></tr>' +
+                    '<tr><th>Practice / Hospital</th><td>' + DEMO.escapeHtml(current.practiceName) + '</td></tr>' +
+                    '<tr><th>Specialty</th><td>' + DEMO.escapeHtml(current.specialty) + '</td></tr>' +
+                    '<tr><th>Requested Condition</th><td>' + DEMO.escapeHtml(current.conditionLabel) + '</td></tr>' +
+                    '<tr><th>Direct Office Phone</th><td><a href="' + phoneHref + '">' + DEMO.escapeHtml(current.officePhone) + '</a></td></tr>' +
+                    '<tr><th>Work Email</th><td><a href="' + mailHref + '">' + DEMO.escapeHtml(current.workEmail) + '</a></td></tr>' +
+                    '<tr><th>Office Note</th><td>' + DEMO.escapeHtml(current.operationalNote) + '</td></tr>' +
+                    '<tr><th>Referral Source</th><td>' + DEMO.escapeHtml(current.adSource) + '</td></tr>' +
+                  '</tbody>' +
+                '</table>' +
+
+                '<div class="rah-email-actions">' +
+                  '<a href="' + phoneHref + '" class="rah-btn rah-btn--cyan" style="padding: 10px 18px; font-size: 12px;">Call ' + DEMO.escapeHtml(current.officePhone) + '</a>' +
+                  '<a href="' + mailHref + '" class="rah-btn rah-btn--navy" style="padding: 10px 18px; font-size: 12px;">Email Referring Office</a>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="rah-email-footer-note">' +
+                'Practice contact details only — no patient medical records were collected on the web form. Coordinate clinical records and scheduling directly via RAH Interventional Radiology at (954) 442-8346.' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      document.getElementById('btn-mark-scheduled').addEventListener('click', function () {
+        const current = getSelectedLead();
+        leads = DEMO.updateLeadStatus(current.id, 'Callback Scheduled');
+        render();
+        showToast('Marked ' + current.referringName + ' as Callback Scheduled');
+      });
+
+      document.getElementById('btn-copy-summary').addEventListener('click', function () {
+        const c = getSelectedLead();
+        const text =
+          'RAH Physician Referral (' + c.conditionLabel + ')\n' +
+          'Physician: ' + c.referringName + '\n' +
+          'Practice: ' + c.practiceName + ' (' + c.specialty + ')\n' +
+          'Phone: ' + c.officePhone + '\n' +
+          'Email: ' + c.workEmail + '\n' +
+          'Note: ' + c.operationalNote + '\n' +
+          'Source: ' + c.adSource;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Referral summary copied to clipboard');
+          });
+        } else {
+          showToast('Summary ready for ' + c.referringName);
+        }
+      });
+
+      render();
+      if (requestedId) {
+        showToast('New referral captured from landing page and delivered to Outlook!');
+      }
+    })();
+  </script>
+</body>
+</html>

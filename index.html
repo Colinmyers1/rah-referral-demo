@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1. Doctor’s Social Feed ("In the Wild") | RAH Referral Demo</title>
+  <meta name="description" content="Interactive skeleton preview of a South Florida referring physician's Facebook and Instagram feed showing Radiology Associates of Hollywood's GAE and UAE / UFE ads in the wild." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="wild-page">
+  <!-- SHARED DEMO FLOW BAR -->
+  <nav class="demo-bar" aria-label="Demo Navigation">
+    <div class="demo-bar__inner">
+      <ol class="demo-steps">
+        <li class="demo-step demo-step--active">
+          <a href="/">1. Doctor’s Feed (In the Wild)</a>
+        </li>
+        <li class="demo-step">
+          <a href="/refer" id="nav-step-2">2. Referral Landing Page</a>
+        </li>
+        <li class="demo-step">
+          <a href="/outlook">
+            3. Outlook Email
+            <span class="demo-count-pill" id="nav-lead-count">2</span>
+          </a>
+        </li>
+      </ol>
+
+      <div class="demo-bar__controls">
+        <div class="demo-pill-group" role="tablist" aria-label="Condition Example">
+          <button type="button" class="demo-pill-btn is-active" data-condition-btn="gae" aria-selected="true">
+            GAE (Knee OA)
+          </button>
+          <button type="button" class="demo-pill-btn" data-condition-btn="uae" aria-selected="false">
+            UAE / UFE (Fibroids)
+          </button>
+        </div>
+
+        <div class="demo-pill-group" role="tablist" aria-label="Social Platform">
+          <button type="button" class="demo-pill-btn is-active" data-platform-btn="facebook" aria-selected="true">
+            Facebook Feed
+          </button>
+          <button type="button" class="demo-pill-btn" data-platform-btn="instagram" aria-selected="false">
+            Instagram Feed &amp; Story
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTEXT BAR EXPLAINING WHOSE FEED THIS IS -->
+  <div class="wild-context-strip">
+    <div class="wild-context-strip__inner">
+      <div class="wild-context-strip__copy">
+        <span class="wild-context-badge">Live Ad In Context</span>
+        <span class="wild-context-text" id="persona-context">
+          Viewing feed as <strong>Dr. Marcus Vance, MD</strong> (Orthopedic Surgery · Broward County) — click the sponsored RAH ad button to test the referral funnel.
+        </span>
+      </div>
+      <a href="/refer?service=gae&source=Facebook+Feed+Ad" id="quick-jump-btn" class="rah-btn rah-btn--cyan" style="padding: 8px 16px; font-size: 11.5px;">
+        Jump to Landing Page →
+      </a>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FACEBOOK DESKTOP FEED SHELL ("IN THE WILD")
+       ===================================================================== -->
+  <main id="view-facebook" class="fb-shell">
+    <header class="fb-topbar" aria-label="Facebook Skeleton Header">
+      <div class="fb-topbar__left">
+        <div class="fb-logo-circle" aria-hidden="true">f</div>
+        <div class="fb-search-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <span>Search Facebook</span>
+        </div>
+      </div>
+
+      <div class="fb-topbar__center" aria-hidden="true">
+        <div class="fb-nav-tab is-active">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z" />
+          </svg>
+        </div>
+        <div class="fb-nav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="5" width="18" height="14" rx="3" />
+            <path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div class="fb-nav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="8" r="3" />
+            <path d="M3 19c1.2-3 3.5-4.5 6-4.5s4.8 1.5 6 4.5" />
+            <circle cx="17" cy="9" r="2.2" />
+            <path d="M15.5 14.8c2 .3 3.8 1.5 4.8 4.2" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="fb-topbar__right">
+        <div class="fb-icon-bubble" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm6-6v-5a6 6 0 10-12 0v5l-2 2v1h16v-1l-2-2z" />
+          </svg>
+        </div>
+        <div class="fb-user-chip">
+          <span class="fb-user-avatar" id="fb-top-avatar">MV</span>
+          <span id="fb-top-name">Dr. Marcus Vance</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="fb-grid">
+      <!-- LEFT SKELETON RAIL -->
+      <aside class="fb-rail" aria-label="Doctor Profile and Shortcuts">
+        <div class="fb-rail-card">
+          <div class="fb-rail-row" style="padding-top: 0;">
+            <span class="fb-user-avatar" id="fb-rail-avatar">MV</span>
+            <div>
+              <div id="fb-rail-name" style="color: #1C1E21; font-weight: 700;">Dr. Marcus Vance, MD</div>
+              <div id="fb-rail-spec" style="font-size: 11px; color: #65676B; font-weight: 500;">Orthopedic Surgery</div>
+            </div>
+          </div>
+          <div class="fb-rail-row"><span class="skel-circle skel-circle--sm"></span><span class="skel-line" style="width: 110px;"></span></div>
+          <div class="fb-rail-row"><span class="skel-circle skel-circle--sm"></span><span class="skel-line" style="width: 136px;"></span></div>
+          <div class="fb-rail-row"><span class="skel-circle skel-circle--sm"></span><span class="skel-line" style="width: 96px;"></span></div>
+          <div class="fb-rail-row"><span class="skel-circle skel-circle--sm"></span><span class="skel-line" style="width: 122px;"></span></div>
+        </div>
+
+        <div class="fb-rail-card">
+          <div class="fb-rail-title">Your Medical Groups</div>
+          <div class="fb-rail-row"><span class="skel-circle skel-circle--sm"></span><span>South Florida MDs</span></div>
+          <div class="fb-rail-row"><span class="skel-circle skel-circle--sm"></span><span>Memorial Staff Network</span></div>
+          <div class="fb-rail-row"><span class="skel-circle skel-circle--sm"></span><span class="skel-line skel-line--soft" style="width: 118px;"></span></div>
+        </div>
+      </aside>
+
+      <!-- CENTER FEED COLUMN -->
+      <section class="fb-feed-col" aria-label="Facebook News Feed">
+        <!-- STORIES TRAY -->
+        <div class="fb-stories">
+          <button type="button" class="fb-story-tile fb-story-tile--rah" id="fb-story-rah-tile" title="Open Instagram Story Preview">
+            <div class="fb-story-tile__scrim"></div>
+            <div class="fb-story-tile__ring">
+              <img src="assets/rah-icon.png" alt="RAH" width="24" height="24" />
+            </div>
+            <div class="fb-story-tile__label">
+              Radiology Associates of Hollywood
+              <span class="fb-story-tile__sub">Sponsored Story · Tap</span>
+            </div>
+          </button>
+
+          <div class="fb-story-tile" aria-hidden="true">
+            <div class="skel-circle skel-circle--sm"></div>
+            <div class="skel-line" style="width: 72%;"></div>
+          </div>
+          <div class="fb-story-tile" aria-hidden="true">
+            <div class="skel-circle skel-circle--sm"></div>
+            <div class="skel-line" style="width: 64%;"></div>
+          </div>
+          <div class="fb-story-tile" aria-hidden="true">
+            <div class="skel-circle skel-circle--sm"></div>
+            <div class="skel-line" style="width: 78%;"></div>
+          </div>
+        </div>
+
+        <!-- AMBIENT ORGANIC PEER POST ABOVE OUR AD -->
+        <article class="fb-skeleton-post" aria-label="Ambient Organic Medical Post">
+          <div class="fb-post-header">
+            <div class="fb-post-author">
+              <div class="fb-peer-avatar" id="peer-above-avatar">AA</div>
+              <div>
+                <div class="fb-peer-name" id="peer-above-org">American Academy of Orthopaedic Surgeons (AAOS)</div>
+                <div class="fb-peer-meta" id="peer-above-meta">2h · Non-Surgical Knee OA Management · Clinical Digest</div>
+              </div>
+            </div>
+            <span style="color: #8A8D91; font-weight: 700;">···</span>
+          </div>
+          <div class="fb-skeleton-lines" aria-hidden="true">
+            <div class="skel-line" style="width: 92%;"></div>
+            <div class="skel-line skel-line--soft" style="width: 78%;"></div>
+          </div>
+          <div class="skel-block" aria-hidden="true">Organic Peer Post Placeholder (Feed Context)</div>
+          <div class="fb-skeleton-actions" aria-hidden="true">
+            <span>Like</span>
+            <span>Comment</span>
+            <span>Share</span>
+          </div>
+        </article>
+
+        <!-- HIGHLIGHTED SPONSORED RAH AD IN THE WILD -->
+        <div class="fb-ad-spotlight">
+          <div class="fb-ad-spotlight__tag">
+            RAH Sponsored Ad In Feed · <span id="fb-ad-tag-cond">Geniculate Artery Embolization (GAE)</span>
+          </div>
+          <article class="fb-ad-card" aria-label="Sponsored Ad from Radiology Associates of Hollywood">
+            <div class="fb-ad-card__head">
+              <div class="fb-post-author">
+                <div class="fb-ad-avatar">
+                  <img src="assets/rah-icon.png" alt="Radiology Associates of Hollywood" width="30" height="30" />
+                </div>
+                <div>
+                  <div class="fb-ad-page-name">
+                    Radiology Associates of Hollywood
+                    <span class="fb-verified-dot" aria-hidden="true">✓</span>
+                  </div>
+                  <div class="fb-ad-sponsored">Sponsored · South Florida Physicians</div>
+                </div>
+              </div>
+              <span style="color: #65676B; font-weight: 700;">···</span>
+            </div>
+
+            <p class="fb-ad-copy" id="fb-ad-copy"></p>
+
+            <a href="/refer?service=gae&source=Facebook+Feed+Ad" id="fb-ad-media-link" class="fb-ad-media" style="display: block;">
+              <img id="fb-ad-img" src="assets/ads/geniculate-artery-embolization.jpg" alt="RAH Clinical Outreach Visual" />
+              <div class="fb-ad-media__scrim" aria-hidden="true"></div>
+              <div class="fb-ad-media__bar">
+                <span class="fb-ad-media__line" id="fb-ad-img-line">MSK Knee MRI &amp; GAE Consults</span>
+                <span class="fb-ad-media__chip">MD-to-MD · Memorial</span>
+              </div>
+            </a>
+
+            <div class="fb-ad-footer">
+              <div>
+                <div class="fb-ad-domain">refer.rahrad.com</div>
+                <div class="fb-ad-headline" id="fb-ad-headline">Ortho–Radiology Knee Consults</div>
+                <div class="fb-ad-desc" id="fb-ad-desc">Memorial Healthcare System · (954) 442-8346</div>
+              </div>
+              <a href="/refer?service=gae&source=Facebook+Feed+Ad" id="fb-ad-cta" class="fb-ad-cta">
+                Request Info →
+              </a>
+            </div>
+
+            <div class="fb-ad-reactions" aria-hidden="true">
+              <span>Like · Comment · Share</span>
+              <span>Targeted to Broward &amp; Miami-Dade MDs</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- AMBIENT ORGANIC PEER POST BELOW OUR AD -->
+        <article class="fb-skeleton-post" aria-label="Ambient Organic Medical Post">
+          <div class="fb-post-header">
+            <div class="fb-post-author">
+              <div class="fb-peer-avatar" id="peer-below-avatar">SF</div>
+              <div>
+                <div class="fb-peer-name" id="peer-below-org">South Florida Orthopedic &amp; Sports Med Network</div>
+                <div class="fb-peer-meta" id="peer-below-meta">5h · Broward County Grand Rounds</div>
+              </div>
+            </div>
+            <span style="color: #8A8D91; font-weight: 700;">···</span>
+          </div>
+          <div class="fb-skeleton-lines" aria-hidden="true">
+            <div class="skel-line" style="width: 86%;"></div>
+            <div class="skel-line skel-line--soft" style="width: 65%;"></div>
+            <div class="skel-line skel-line--soft" style="width: 74%;"></div>
+          </div>
+          <div class="fb-skeleton-actions" aria-hidden="true">
+            <span>Like</span>
+            <span>Comment</span>
+            <span>Share</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- RIGHT SKELETON RAIL -->
+      <aside class="fb-rail" aria-label="Colleagues and Sidebar">
+        <div class="fb-rail-card">
+          <div class="fb-rail-title">Targeting Preview</div>
+          <p style="font-size: 12.5px; line-height: 1.5; color: #486581; margin: 0 0 10px;">
+            Delivered to local referring physicians across <strong>Broward &amp; North Miami-Dade</strong>—driving directly to RAH’s condition-specific referral page.
+          </p>
+          <div style="font-size: 11.5px; color: #00658A; font-weight: 700;" id="fb-rail-campaign">
+            Campaign: RAH GAE Ortho &amp; Sports Med Outreach
+          </div>
+        </div>
+
+        <div class="fb-rail-card" aria-hidden="true">
+          <div class="fb-rail-title">Colleagues Online</div>
+          <div class="fb-rail-row"><span class="skel-circle skel-circle--sm"></span><span class="skel-line" style="width: 112px;"></span></div>
+          <div class="fb-rail-row"><span class="skel-circle skel-circle--sm"></span><span class="skel-line" style="width: 96px;"></span></div>
+          <div class="fb-rail-row"><span class="skel-circle skel-circle--sm"></span><span class="skel-line" style="width: 126px;"></span></div>
+          <div class="fb-rail-row"><span class="skel-circle skel-circle--sm"></span><span class="skel-line" style="width: 88px;"></span></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       INSTAGRAM MOBILE FEED + 3-CARD STORY VIEW ("IN THE WILD")
+       ===================================================================== -->
+  <section id="view-instagram" class="ig-stage" hidden aria-label="Instagram Feed and Story In the Wild">
+    <!-- LEFT PHONE: INSTAGRAM IN-FEED AD -->
+    <div>
+      <div class="ig-col-title">Instagram Mobile Feed (In the Wild)</div>
+      <div class="ig-phone">
+        <div class="ig-statusbar">
+          <span>9:41</span>
+          <span>5G · 100%</span>
+        </div>
+        <div class="ig-header">
+          <span class="ig-wordmark">Instagram</span>
+          <span style="font-size: 12px; color: #65676B; font-weight: 600;" id="ig-handle-chip">@dr_marcus_vance</span>
+        </div>
+
+        <!-- STORIES ROW -->
+        <div class="ig-stories-row" aria-hidden="true">
+          <div class="ig-story-bubble">
+            <div class="ig-story-ring ig-story-ring--live">
+              <div class="ig-story-ring__inner">
+                <img src="assets/rah-icon.png" alt="RAH" style="width: 28px; height: 28px; object-fit: contain;" />
+              </div>
+            </div>
+            <span class="ig-story-name">rahrad_md</span>
+          </div>
+          <div class="ig-story-bubble">
+            <div class="ig-story-ring"><div class="ig-story-ring__inner" id="ig-peer-1">AA</div></div>
+            <span class="ig-story-name">medical_news</span>
+          </div>
+          <div class="ig-story-bubble">
+            <div class="ig-story-ring"><div class="ig-story-ring__inner">MH</div></div>
+            <span class="ig-story-name">memorial_fl</span>
+          </div>
+          <div class="ig-story-bubble">
+            <div class="ig-story-ring"><div class="ig-story-ring__inner">SF</div></div>
+            <span class="ig-story-name">southfl_md</span>
+          </div>
+        </div>
+
+        <!-- AMBIENT SKELETON POST PEEK -->
+        <div class="ig-skeleton-peek" aria-hidden="true">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <span class="skel-circle skel-circle--sm"></span>
+            <span class="skel-line" style="width: 118px;"></span>
+          </div>
+          <div class="skel-line skel-line--soft" style="width: 82%;"></div>
+        </div>
+
+        <!-- LIVE SPONSORED RAH INSTAGRAM POST -->
+        <article aria-label="Sponsored Instagram Post from Radiology Associates of Hollywood">
+          <div class="ig-ad-post__head">
+            <div style="display: flex; align-items: center; gap: 9px;">
+              <div class="fb-ad-avatar" style="width: 34px; height: 34px;">
+                <img src="assets/rah-icon.png" alt="RAH" width="24" height="24" />
+              </div>
+              <div>
+                <div style="font-size: 13px; font-weight: 700; color: #111111;">rahrad_physicians</div>
+                <div style="font-size: 11px; color: #65676B;">Sponsored</div>
+              </div>
+            </div>
+            <span style="color: #65676B; font-weight: 700;">···</span>
+          </div>
+
+          <div class="ig-ad-post__media">
+            <img id="ig-feed-img" src="assets/ads/geniculate-artery-embolization.jpg" alt="RAH Instagram Ad Visual" />
+            <div class="fb-ad-media__scrim" aria-hidden="true"></div>
+            <div class="fb-ad-media__bar" style="bottom: 10px; left: 12px; right: 12px;">
+              <span class="fb-ad-media__line" style="font-size: 14.5px;" id="ig-feed-line">MSK Knee MRI &amp; GAE Consults</span>
+            </div>
+          </div>
+
+          <a href="/refer?service=gae&source=Instagram+Feed+Ad" id="ig-feed-cta" class="ig-ad-post__cta-bar">
+            <span id="ig-feed-cta-text">Request Info</span>
+            <span>→</span>
+          </a>
+
+          <div class="ig-ad-post__caption">
+            <strong>rahrad_physicians</strong> <span id="ig-feed-caption"></span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- RIGHT PHONE: INSTAGRAM 3-CARD STORY AD -->
+    <div>
+      <div class="ig-col-title">Instagram Story (Tap-Through 3-Card Ad)</div>
+      <div class="ig-phone">
+        <div class="ig-story-phone">
+          <img id="ig-story-img" class="ig-story-bg" src="assets/ads/geniculate-artery-embolization.jpg" alt="RAH Instagram Story Slide" />
+          <div class="ig-story-scrim" aria-hidden="true"></div>
+
+          <div class="ig-story-top">
+            <div class="ig-story-bars" role="tablist" aria-label="Story Slide Indicator">
+              <button type="button" class="ig-story-bar is-active" data-story-dot="0" aria-label="Card 1"></button>
+              <button type="button" class="ig-story-bar" data-story-dot="1" aria-label="Card 2"></button>
+              <button type="button" class="ig-story-bar" data-story-dot="2" aria-label="Card 3"></button>
+            </div>
+            <div class="ig-story-brand">
+              <div class="fb-ad-avatar" style="width: 34px; height: 34px;">
+                <img src="assets/rah-icon.png" alt="RAH" width="24" height="24" />
+              </div>
+              <div>
+                <div style="font-size: 13px; font-weight: 700;">Radiology Associates of Hollywood</div>
+                <div style="font-size: 11px; color: rgba(255,255,255,0.78);" id="ig-story-counter">Sponsored · Card 1 of 3</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ig-story-bottom">
+            <div class="ig-story-headline" id="ig-story-headline">MSK MRI + Knee GAE.</div>
+            <div class="ig-story-sub" id="ig-story-sub">Subspecialty MSK Reads &amp; Embolization</div>
+            <a href="/refer?service=gae&source=Instagram+Story+Ad" id="ig-story-cta" class="ig-story-cta">
+              Request Info →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ig-story-controls">
+        <button type="button" class="ig-story-ctrl-btn" id="story-prev">← Prev Card</button>
+        <button type="button" class="ig-story-ctrl-btn" id="story-next">Next Card →</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const DEMO = window.RAH_DEMO;
+      let currentCondition = DEMO.getQueryParam('service') === 'uae' ? 'uae' : 'gae';
+      let currentPlatform = DEMO.getQueryParam('platform') === 'instagram' ? 'instagram' : 'facebook';
+      let storyIndex = 0;
+
+      function updateLeadBadge() {
+        const badge = document.getElementById('nav-lead-count');
+        if (badge) badge.textContent = String(DEMO.getLeads().length);
+      }
+
+      function renderStory() {
+        const c = DEMO.CONDITIONS[currentCondition];
+        const slide = c.ad.storySlides[storyIndex] || c.ad.storySlides[0];
+        const img = document.getElementById('ig-story-img');
+        img.src = slide.imageUrl;
+        img.style.objectPosition = slide.objectPosition;
+        document.getElementById('ig-story-headline').textContent = slide.headline;
+        document.getElementById('ig-story-sub').textContent = slide.subline;
+        document.getElementById('ig-story-counter').textContent =
+          'Sponsored · Card ' + (storyIndex + 1) + ' of ' + c.ad.storySlides.length;
+
+        document.querySelectorAll('[data-story-dot]').forEach((dot, idx) => {
+          dot.classList.toggle('is-active', idx === storyIndex);
+        });
+      }
+
+      function renderAll() {
+        const c = DEMO.CONDITIONS[currentCondition];
+        const fbHref = '/refer?service=' + c.key + '&source=' + encodeURIComponent('Facebook Feed Ad · ' + c.shortName);
+        const igFeedHref = '/refer?service=' + c.key + '&source=' + encodeURIComponent('Instagram Feed Ad · ' + c.shortName);
+        const igStoryHref = '/refer?service=' + c.key + '&source=' + encodeURIComponent('Instagram Story Ad · ' + c.shortName);
+
+        document.getElementById('nav-step-2').href = '/refer?service=' + c.key;
+        document.getElementById('quick-jump-btn').href = fbHref;
+
+        document.getElementById('persona-context').innerHTML =
+          'Viewing as <strong>' +
+          DEMO.escapeHtml(c.persona.doctorName) +
+          '</strong> (' +
+          DEMO.escapeHtml(c.persona.specialty) +
+          ') — click the sponsored RAH ad below to test the ' +
+          DEMO.escapeHtml(c.shortName) +
+          ' funnel.';
+
+        // Facebook persona & ambient posts
+        document.getElementById('fb-top-avatar').textContent = c.persona.initials;
+        document.getElementById('fb-top-name').textContent = c.persona.doctorName.replace(', MD', '');
+        document.getElementById('fb-rail-avatar').textContent = c.persona.initials;
+        document.getElementById('fb-rail-name').textContent = c.persona.doctorName;
+        document.getElementById('fb-rail-spec').textContent = c.persona.specialty;
+        document.getElementById('fb-rail-campaign').textContent = 'Campaign: ' + c.ad.campaign;
+
+        document.getElementById('peer-above-avatar').textContent = c.persona.organicPostAbove.initials;
+        document.getElementById('peer-above-org').textContent = c.persona.organicPostAbove.org;
+        document.getElementById('peer-above-meta').textContent =
+          c.persona.organicPostAbove.time + ' · ' + c.persona.organicPostAbove.topic;
+
+        document.getElementById('peer-below-avatar').textContent = c.persona.organicPostBelow.initials;
+        document.getElementById('peer-below-org').textContent = c.persona.organicPostBelow.org;
+        document.getElementById('peer-below-meta').textContent =
+          c.persona.organicPostBelow.time + ' · ' + c.persona.organicPostBelow.topic;
+
+        // Facebook Story tile + Feed Ad
+        document.getElementById('fb-story-rah-tile').style.backgroundImage = "url('" + c.ad.imageUrl + "')";
+        document.getElementById('fb-ad-tag-cond').textContent = c.fullName;
+        document.getElementById('fb-ad-copy').textContent = c.ad.primaryText;
+        const fbImg = document.getElementById('fb-ad-img');
+        fbImg.src = c.ad.imageUrl;
+        fbImg.style.objectPosition = c.ad.objectPosition;
+        document.getElementById('fb-ad-img-line').textContent = c.ad.imageLine;
+        document.getElementById('fb-ad-headline').textContent = c.ad.headline;
+        document.getElementById('fb-ad-desc').textContent = c.ad.desc;
+        document.getElementById('fb-ad-media-link').href = fbHref;
+        const fbCta = document.getElementById('fb-ad-cta');
+        fbCta.href = fbHref;
+        fbCta.textContent = c.ad.cta + ' →';
+
+        // Instagram Feed & Story
+        document.getElementById('ig-handle-chip').textContent =
+          c.key === 'gae' ? '@dr_marcus_vance' : '@dr_elena_morales';
+        document.getElementById('ig-peer-1').textContent = c.persona.organicPostAbove.initials;
+        const igFeedImg = document.getElementById('ig-feed-img');
+        igFeedImg.src = c.ad.imageUrl;
+        igFeedImg.style.objectPosition = c.ad.objectPosition;
+        document.getElementById('ig-feed-line').textContent = c.ad.imageLine;
+        document.getElementById('ig-feed-caption').textContent = c.ad.primaryText;
+        document.getElementById('ig-feed-cta').href = igFeedHref;
+        document.getElementById('ig-feed-cta-text').textContent = c.ad.cta;
+
+        const igStoryCta = document.getElementById('ig-story-cta');
+        igStoryCta.href = igStoryHref;
+        igStoryCta.textContent = c.ad.cta + ' →';
+
+        // Toggle active buttons & views
+        document.querySelectorAll('[data-condition-btn]').forEach((btn) => {
+          const active = btn.getAttribute('data-condition-btn') === currentCondition;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('[data-platform-btn]').forEach((btn) => {
+          const active = btn.getAttribute('data-platform-btn') === currentPlatform;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        document.getElementById('view-facebook').hidden = currentPlatform !== 'facebook';
+        document.getElementById('view-instagram').hidden = currentPlatform !== 'instagram';
+
+        storyIndex = 0;
+        renderStory();
+        updateLeadBadge();
+      }
+
+      document.querySelectorAll('[data-condition-btn]').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          currentCondition = btn.getAttribute('data-condition-btn');
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-platform-btn]').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          currentPlatform = btn.getAttribute('data-platform-btn');
+          renderAll();
+        });
+      });
+
+      document.getElementById('fb-story-rah-tile').addEventListener('click', function () {
+        currentPlatform = 'instagram';
+        renderAll();
+      });
+
+      document.querySelectorAll('[data-story-dot]').forEach((dot) => {
+        dot.addEventListener('click', function () {
+          storyIndex = Number(dot.getAttribute('data-story-dot')) || 0;
+          renderStory();
+        });
+      });
+
+      document.getElementById('story-prev').addEventListener('click', function () {
+        storyIndex = (storyIndex + 2) % 3;
+        renderStory();
+      });
+
+      document.getElementById('story-next').addEventListener('click', function () {
+        storyIndex = (storyIndex + 1) % 3;
+        renderStory();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
