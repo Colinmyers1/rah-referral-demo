@@ -8,25 +8,51 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
-<body>
-  <!-- FLOATING HAMBURGER DEMO MENU -->
-  <button
-    type="button"
-    class="demo-fab"
-    id="demo-menu-toggle"
-    aria-label="Open demo menu"
-    aria-expanded="false"
-    aria-controls="demo-menu-drawer"
-  >
-    <svg id="demo-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-      <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
-    </svg>
-    <svg id="demo-icon-close" hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-      <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
-    </svg>
-  </button>
+<body class="rah-dls-page">
+  <!-- FLOATING DEMO DOCK (HAMBURGER + LEFT / RIGHT STEP ARROWS) -->
+  <div class="demo-dock" role="navigation" aria-label="Demo Controls">
+    <button
+      type="button"
+      class="demo-dock__btn"
+      id="demo-menu-toggle"
+      aria-label="Open demo menu (M)"
+      aria-expanded="false"
+      aria-controls="demo-menu-drawer"
+      title="Menu (M)"
+    >
+      <svg id="demo-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+      </svg>
+      <svg id="demo-icon-close" hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+      </svg>
+    </button>
+    <span class="demo-dock__sep" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="demo-dock__btn"
+      id="demo-prev-step"
+      aria-label="Previous demo step"
+      title="Previous step (Left Arrow)"
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="demo-dock__btn"
+      id="demo-next-step"
+      aria-label="Next demo step"
+      title="Next step (Right Arrow)"
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+        <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
 
   <aside id="demo-menu-drawer" class="demo-drawer" hidden aria-label="Demo Navigation">
     <div class="demo-drawer__section">
@@ -38,6 +64,7 @@
           <span>3. Outlook Email</span>
           <span class="demo-count-pill" id="nav-lead-count">2</span>
         </a>
+        <a href="/archive" class="demo-drawer__link">4. Legacy Content Archive</a>
       </div>
     </div>
 
@@ -48,77 +75,273 @@
         <button type="button" class="demo-pill-btn" data-cond-switch="uae">UAE / UFE</button>
       </div>
     </div>
+
+    <div class="demo-drawer__section">
+      <div class="demo-drawer__shortcuts">
+        <kbd class="demo-drawer__kbd">←</kbd> <kbd class="demo-drawer__kbd">→</kbd> step ·
+        <kbd class="demo-drawer__kbd">G</kbd>/<kbd class="demo-drawer__kbd">U</kbd> condition ·
+        <kbd class="demo-drawer__kbd">M</kbd> menu
+      </div>
+    </div>
   </aside>
 
-  <!-- RAH OFFICIAL BRAND HEADER -->
+  <!-- MINIMAL AIRY HEADER -->
   <header class="rah-header">
     <div class="rah-container rah-header__inner">
       <a href="/refer" class="rah-header__logo" aria-label="Radiology Associates of Hollywood">
-        <img src="assets/rah-logo.png" alt="Radiology Associates of Hollywood — a Radiology Partners practice" width="255" height="64" />
+        <img src="assets/rah-logo.png" alt="Radiology Associates of Hollywood, a Radiology Partners practice" width="215" height="54" />
       </a>
       <nav class="rah-header__nav" aria-label="Landing Page Sections">
         <a href="#clinical-overview">Overview</a>
         <a href="#evaluation">Candidacy</a>
         <a href="#physicians">Physicians</a>
         <a href="#faq">FAQ</a>
-        <a href="#refer-form" style="color: #008EC2;">Request Callback</a>
+        <a href="tel:+19544428346" class="rah-header__phone">Call (954) 442-8346</a>
       </nav>
     </div>
   </header>
 
-  <!-- FEATURED CONDITIONS SUB-NAV -->
-  <nav class="rah-subnav" aria-label="Featured Conditions">
-    <div class="rah-container rah-subnav__inner">
-      <span class="rah-subnav__label">Featured Conditions:</span>
-      <div class="rah-subnav__links">
-        <button type="button" class="rah-subnav__btn is-active" data-cond-switch="gae">
-          Geniculate Artery Embolization (GAE)
-        </button>
-        <button type="button" class="rah-subnav__btn" data-cond-switch="uae">
-          Uterine Artery Embolization (UAE / UFE)
-        </button>
+  <!-- EDITORIAL LISTING TITLE & PHOTO-FORWARD HERO SHOWCASE -->
+  <section class="rah-listing-top" aria-labelledby="hero-title">
+    <div class="rah-container">
+      <div class="rah-source-pill" id="ad-source-pill" hidden>
+        Arrived from: <span id="ad-source-label">Instagram Feed Ad</span>
+      </div>
+
+      <h1 id="hero-title" class="rah-listing-title">
+        Geniculate Artery Embolization (GAE) for Knee Osteoarthritis
+      </h1>
+
+      <div class="rah-listing-meta">
+        <span>Memorial Healthcare System · 6 South Florida Hospitals · 73 DR &amp; IR Radiologists</span>
+        <div class="rah-listing-meta__links">
+          <a href="#physicians">Meet 12 Interventional Radiologists</a>
+          <a href="https://www.rahrad.com/our-physicians/" target="_blank" rel="noopener noreferrer">Full 73-Physician Directory ↗</a>
+        </div>
+      </div>
+
+      <!-- PHOTO-FORWARD COLLAGE + CLINICAL SPEC TILE -->
+      <div class="rah-collage">
+        <div class="rah-collage__main">
+          <img id="collage-main-img" src="assets/ads/geniculate-artery-embolization.jpg" alt="RAH radiology diagnostic and interventional review" />
+        </div>
+        <div class="rah-collage__side">
+          <div class="rah-collage__sub">
+            <img id="collage-sub-img" src="assets/ads/prostate-artery-embolization.jpg" alt="RAH physicians consulting over vascular angiography" />
+          </div>
+          <div class="rah-collage__specs" aria-label="Key Clinical Information">
+            <div>
+              <div class="rah-collage__spec-label">Diagnostic Imaging</div>
+              <div class="rah-collage__spec-val" id="spec-imaging"></div>
+            </div>
+            <div>
+              <div class="rah-collage__spec-label">Intervention</div>
+              <div class="rah-collage__spec-val" id="spec-intervention"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </nav>
+  </section>
 
-  <!-- HERO + 2-COL SPEC BAR + FLOATING CALLBACK FORM -->
-  <section class="rah-hero" aria-labelledby="hero-title">
-    <div class="rah-container rah-hero__grid">
-      <div>
-        <div class="rah-hero__source-pill" id="ad-source-pill" hidden>
-          Arrived from: <span id="ad-source-label">Facebook Feed Ad</span>
+  <!-- AIRBNB-STYLE 2-COLUMN ASYMMETRIC LAYOUT (EDITORIAL LEFT + STICKY CARD RIGHT) -->
+  <main class="rah-container rah-dls-grid">
+    <!-- LEFT COLUMN: OPEN TYPOGRAPHY & HAIRLINE DIVIDERS (NO GENERIC BOXES) -->
+    <div>
+      <!-- HOSTED-BY PRACTICE ROW -->
+      <div class="rah-host-row">
+        <div>
+          <h2>Coordinated by Radiology Associates of Hollywood</h2>
+          <p>12 Interventional Radiologists and 58 Diagnostic Subspecialists across Memorial Healthcare System</p>
         </div>
-
-        <h1 id="hero-title" class="rah-hero__title">
-          Geniculate Artery Embolization (GAE) for Knee Osteoarthritis
-        </h1>
-        <p id="hero-lead" class="rah-hero__lead"></p>
-
-        <!-- 2-COLUMN FROSTED QUICK-FACTS SPEC STRIP (DIAGNOSTIC IMAGING & INTERVENTION) -->
-        <div class="rah-spec-bar" role="region" aria-label="Key Clinical Information">
-          <div class="rah-spec-bar__item">
-            <div class="rah-spec-bar__label">DIAGNOSTIC IMAGING</div>
-            <div class="rah-spec-bar__value" id="spec-imaging"></div>
-          </div>
-          <div class="rah-spec-bar__item">
-            <div class="rah-spec-bar__label">INTERVENTION</div>
-            <div class="rah-spec-bar__value" id="spec-intervention"></div>
-          </div>
-        </div>
-
-        <div class="rah-cta-row">
-          <a href="tel:+19544428346" class="rah-btn rah-btn--cyan">
-            CALL DIRECT: (954) 442-8346
-          </a>
-          <a href="#clinical-overview" class="rah-btn rah-btn--ghost">
-            READ CLINICAL GUIDE ↓
-          </a>
+        <div class="rah-host-badge">
+          <img src="assets/rah-icon.png" alt="RAH" width="30" height="30" />
         </div>
       </div>
 
-      <!-- FLOATING CALLBACK LEAD FORM -->
-      <div id="refer-form" class="rah-form-card" aria-labelledby="form-heading">
-        <h2 id="form-heading" class="rah-form-card__title">Request a Physician Callback</h2>
+      <hr class="rah-dls-divider" />
+
+      <!-- 4 CLEAN ICON HIGHLIGHT ROWS -->
+      <div class="rah-highlight-list" aria-label="Why Referring Offices Partner With RAH">
+        <div class="rah-highlight-item">
+          <svg class="rah-highlight-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="3" />
+            <path d="M12 8v8M8 12h8" stroke-linecap="round" />
+          </svg>
+          <div>
+            <h3>73 Subspecialty DR &amp; IR Radiologists</h3>
+            <p>Pre-procedure CT, MRI, PET/CT, and ultrasound studies are interpreted in-house by RAH diagnostic subspecialists.</p>
+          </div>
+        </div>
+
+        <div class="rah-highlight-item">
+          <svg class="rah-highlight-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
+          </svg>
+          <div>
+            <h3>Full Memorial Healthcare System Infrastructure</h3>
+            <p>Backed by all six Memorial Healthcare System hospitals, including Joe DiMaggio Children’s Hospital, not a retail strip-mall clinic.</p>
+          </div>
+        </div>
+
+        <div class="rah-highlight-item">
+          <svg class="rah-highlight-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M5 19.5c1.5-3.3 4.2-5 7-5s5.5 1.7 7 5" stroke-linecap="round" />
+          </svg>
+          <div>
+            <h3>Collaborative Co-Management</h3>
+            <p>Your patients stay anchored with your practice for ongoing primary and specialty care, with direct physician communication.</p>
+          </div>
+        </div>
+
+        <div class="rah-highlight-item">
+          <svg class="rah-highlight-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M6.5 4.5h3l1.3 3.7-1.9 1.4a11 11 0 005.5 5.5l1.4-1.9 3.7 1.3v3a1.5 1.5 0 01-1.6 1.5A14.5 14.5 0 015 6.1 1.5 1.5 0 016.5 4.5z" stroke-linejoin="round" />
+          </svg>
+          <div>
+            <h3>Direct Physician Line: (954) 442-8346</h3>
+            <p>Reach our Interventional Radiology office directly or request a physician liaison callback using the form.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="rah-dls-divider" />
+
+      <!-- OVERVIEW & CLINICAL SCOPE -->
+      <section id="clinical-overview" class="rah-prose">
+        <h2 class="rah-dls-section-title" id="what-is-title">About GAE</h2>
+        <p class="rah-dls-section-sub" id="what-is-sub"></p>
+        <p id="hero-lead"></p>
+        <div id="how-it-works-body"></div>
+
+        <div class="rah-left-callout">
+          <strong>Where It Fits (<span id="dr-sub-label"></span>):</strong>
+          Designed for referring practices across <span id="ref-spec-label"></span>.
+          RAH coordinates <span id="modalities-label"></span> and communicates consultation notes and follow-up imaging recommendations directly back to your office.
+        </div>
+      </section>
+
+      <hr class="rah-dls-divider" />
+
+      <!-- CANDIDACY & PRE-PROCEDURE IMAGING (OPEN 2-COLUMN CHECKLIST) -->
+      <section id="evaluation">
+        <h2 class="rah-dls-section-title">Candidacy &amp; Pre-Procedure Imaging</h2>
+        <p class="rah-dls-section-sub">Key clinical considerations and imaging studies that streamline consultation and scheduling.</p>
+
+        <div class="rah-amenities-grid">
+          <div class="rah-amenities-col">
+            <h3 id="candidacy-title">Candidacy &amp; Co-Management</h3>
+            <ul class="rah-checklist" id="candidacy-list"></ul>
+          </div>
+
+          <div class="rah-amenities-col">
+            <h3 id="workup-title">Pre-Procedure Imaging &amp; Workup</h3>
+            <ul class="rah-checklist" id="workup-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rah-dls-divider" />
+
+      <!-- 4-STEP REFERRAL WORKFLOW -->
+      <section>
+        <h2 class="rah-dls-section-title">How a RAH Physician Referral Works</h2>
+        <p class="rah-dls-section-sub">Four clear steps from initial office contact to post-procedure reporting.</p>
+
+        <div class="rah-steps-list">
+          <div class="rah-steps-row">
+            <div class="rah-step-num">1</div>
+            <div>
+              <h3>Direct Office Callback or Peer Phone Call</h3>
+              <p>Submit your practice contact details using the callback card, or call our Interventional Radiology Medical Office at <a href="tel:+19544428346">(954) 442-8346</a>.</p>
+            </div>
+          </div>
+          <div class="rah-steps-row">
+            <div class="rah-step-num">2</div>
+            <div>
+              <h3>Subspecialty Diagnostic Imaging Review</h3>
+              <p id="step-2-detail"></p>
+            </div>
+          </div>
+          <div class="rah-steps-row">
+            <div class="rah-step-num">3</div>
+            <div>
+              <h3>Consultation &amp; Hospital-Backed Procedure</h3>
+              <p>Patients are evaluated at our Pembroke Pines IR Medical Office (500 N Hiatus Rd, Suite 200) and scheduled across Memorial Healthcare System hospitals.</p>
+            </div>
+          </div>
+          <div class="rah-steps-row">
+            <div class="rah-step-num">4</div>
+            <div>
+              <h3>Prompt Reporting &amp; Return to Your Practice</h3>
+              <p>Consultation notes, procedural summaries, and follow-up imaging recommendations return directly to your office for seamless longitudinal care.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rah-dls-divider" />
+
+      <!-- MEET OUR 12 INTERVENTIONAL RADIOLOGISTS (OPEN DIRECTORY + EXPAND TOGGLE) -->
+      <section id="physicians">
+        <h2 class="rah-dls-section-title">Meet Our 12 Interventional Radiologists</h2>
+        <p class="rah-dls-section-sub">Part of Radiology Associates of Hollywood’s 73-provider Diagnostic &amp; Interventional Radiology practice.</p>
+
+        <div class="rah-doc-directory" id="physicians-grid"></div>
+
+        <div class="rah-doc-actions">
+          <button type="button" id="toggle-all-docs" class="rah-dls-outline-btn" aria-expanded="false">
+            Show all 12 interventional radiologists
+          </button>
+          <a href="https://www.rahrad.com/our-physicians/" target="_blank" rel="noopener noreferrer" class="rah-doc-link">
+            View all 73 RAH physicians (DR &amp; IR) ↗
+          </a>
+        </div>
+      </section>
+
+      <hr class="rah-dls-divider" />
+
+      <!-- HOSPITALS & LOCATIONS -->
+      <section>
+        <h2 class="rah-dls-section-title">Memorial Healthcare System &amp; RAH Locations</h2>
+        <p class="rah-dls-section-sub">Subspecialty reads, 24/7 coverage, and modern hospital angiography suites across South Florida.</p>
+
+        <div class="rah-locations-grid">
+          <div class="rah-locations-col">
+            <h3>Memorial Healthcare System Hospitals</h3>
+            <p>Memorial Regional Hospital · Memorial Regional Hospital South · Memorial Hospital West · Memorial Hospital Miramar · Memorial Hospital Pembroke · Joe DiMaggio Children’s Hospital</p>
+            <h3>Affiliated PET Imaging Centers</h3>
+            <p style="margin-bottom: 0;">PET Imaging Institute of South Florida (Hollywood and Pembroke Pines)</p>
+          </div>
+          <div class="rah-locations-col">
+            <h3>Outpatient IR Office &amp; Scheduling</h3>
+            <p style="margin-bottom: 0;">
+              500 N Hiatus Rd, Suite 200, Pembroke Pines, FL 33026<br />
+              Direct IR Line: <a href="tel:+19544428346">(954) 442-8346</a><br />
+              RAH Administration: <a href="tel:+19544374800">(954) 437-4800</a><br />
+              Practice Website: <a href="https://www.rahrad.com/our-physicians/" target="_blank" rel="noopener noreferrer">rahrad.com/our-physicians</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rah-dls-divider" />
+
+      <!-- ACCORDION FAQS (AIRBNB CLEAN HAIRLINE DETAILS) -->
+      <section id="faq">
+        <h2 class="rah-dls-section-title">Frequently Asked Questions</h2>
+        <p class="rah-dls-section-sub" id="faq-sub"></p>
+
+        <div class="rah-faq-details-list" id="faq-list"></div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: AIRBNB STICKY CONVERSION CARD -->
+    <aside class="rah-sticky-col" aria-label="Physician Callback Form">
+      <div id="refer-form" class="rah-sticky-card">
+        <h2 id="form-heading" class="rah-sticky-card__title">Request a Physician Callback</h2>
+        <p class="rah-sticky-card__sub">Direct coordination with RAH Interventional Radiology.</p>
 
         <div id="form-error" class="rah-alert-error" hidden role="alert"></div>
 
@@ -143,18 +366,14 @@
               <label for="officePhone">Direct Office Phone <span class="rah-req">*</span></label>
               <input id="officePhone" name="officePhone" type="tel" class="rah-input" required placeholder="(954) 555-0182" />
             </div>
-          </div>
 
-          <hr class="rah-form-divider" />
-
-          <div class="rah-form-grid">
             <div class="rah-field">
               <label for="specialty">Specialty <span class="rah-req">*</span></label>
-              <input id="specialty" name="specialty" type="text" class="rah-input" required placeholder="Orthopedic Surgery, OB/GYN..." />
+              <input id="specialty" name="specialty" type="text" class="rah-input" required placeholder="Orthopedic Surgery" />
             </div>
 
             <div class="rah-field">
-              <label for="conditionKey">Condition / Service Line <span class="rah-req">*</span></label>
+              <label for="conditionKey">Condition <span class="rah-req">*</span></label>
               <select id="conditionKey" name="conditionKey" class="rah-select" required>
                 <option value="gae">Geniculate Artery Embolization (GAE)</option>
                 <option value="uae">Uterine Artery Embolization (UAE / UFE)</option>
@@ -162,7 +381,7 @@
             </div>
 
             <div class="rah-field rah-field--full">
-              <label for="operationalNote">Office Note (Optional · No Patient Info)</label>
+              <label for="operationalNote">Office Note (Optional, No Patient Info)</label>
               <input id="operationalNote" name="operationalNote" type="text" class="rah-input" placeholder="Best time to call or referral fax request" />
             </div>
           </div>
@@ -171,257 +390,26 @@
 
           <label class="rah-check-row" for="privacyConfirm">
             <input id="privacyConfirm" name="privacyConfirm" type="checkbox" required />
-            <span>Practice contact details only—I confirm no patient medical records are included.</span>
+            <span>Practice contact details only. I confirm no patient medical records are included.</span>
           </label>
 
-          <button type="submit" class="rah-btn rah-btn--cyan" style="width: 100%; padding: 14px 20px;">
-            REQUEST CALLBACK →
+          <button type="submit" class="rah-dls-submit">
+            Request Callback →
           </button>
 
-          <div class="rah-or-divider">OR</div>
+          <div class="rah-or-divider">or</div>
 
           <a href="tel:+19544428346" class="rah-phone-outline-btn">Call (954) 442-8346</a>
 
           <div class="rah-autofill-row">
             <button type="button" id="autofill-btn" class="rah-autofill-btn">
-              Auto-fill sample physician details to test Outlook email →
+              Auto-fill sample physician details to test Outlook email
             </button>
           </div>
         </form>
       </div>
-    </div>
-  </section>
-
-  <!-- SECTION 1: UNDERSTANDING THE PATHWAY -->
-  <section id="clinical-overview" class="rah-band">
-    <div class="rah-container">
-      <header class="rah-section-head">
-        <div class="rah-section-head__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="12" r="9.5" />
-            <path d="M12 11v5M12 8h.01" stroke-linecap="round" />
-          </svg>
-        </div>
-        <div class="rah-section-head__eyebrow">Understanding the Pathway</div>
-        <h2 class="rah-section-head__title" id="what-is-title">What is GAE?</h2>
-        <p class="rah-section-head__sub" id="what-is-sub"></p>
-      </header>
-
-      <div class="rah-grid-2">
-        <article class="rah-ref-card">
-          <h3>How It Works &amp; Clinical Scope</h3>
-          <div id="how-it-works-body"></div>
-        </article>
-
-        <article class="rah-ref-card">
-          <h3>Who Performs &amp; Coordinates Care</h3>
-          <ul style="padding-left: 18px; margin: 0 0 14px;">
-            <li><strong>Integrated 73-Provider Practice:</strong> RAH unites 58 Diagnostic Radiology subspecialists (<span id="dr-sub-label"></span>, Body, Neuro, Breast, Pediatric &amp; Emergency) with our hospital-affiliated Interventional Radiology team.</li>
-            <li><strong>Target Referring Specialties:</strong> <span id="ref-spec-label"></span>.</li>
-            <li><strong>Procedures &amp; Modalities:</strong> <span id="modalities-label"></span>.</li>
-          </ul>
-          <div class="rah-callout-ice">
-            <strong>Where It Fits:</strong> Patients remain anchored with your practice. RAH’s diagnostic and interventional radiologists coordinate imaging review, consultation, hospital procedure execution, and prompt reporting directly back to you.
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 2: 4 DARK ADVANTAGE CARDS -->
-  <section class="rah-band rah-band--slate">
-    <div class="rah-container">
-      <header class="rah-section-head">
-        <div class="rah-section-head__eyebrow">Why Referring Offices Partner With RAH</div>
-        <h2 class="rah-section-head__title">Hospital-Backed Precision Across South Florida</h2>
-        <p class="rah-section-head__sub">
-          Designed for referring physicians who want subspecialty diagnostic depth and full hospital safety—not a standalone retail clinic.
-        </p>
-      </header>
-
-      <div class="rah-benefit-grid">
-        <article class="rah-benefit-card">
-          <div class="rah-benefit-card__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="4" y="4" width="16" height="16" rx="3" />
-              <path d="M12 8v8M8 12h8" stroke-linecap="round" />
-            </svg>
-          </div>
-          <h3>73 Subspecialty DR &amp; IR Radiologists</h3>
-          <p>Pre-procedure CT, MRI, PET/CT, and ultrasound studies are read in-house by RAH subspecialists.</p>
-        </article>
-
-        <article class="rah-benefit-card">
-          <div class="rah-benefit-card__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
-            </svg>
-          </div>
-          <h3>Full Memorial Hospital Infrastructure</h3>
-          <p>Backed by all six Memorial Healthcare System hospitals including Joe DiMaggio Children’s Hospital and modern angiography suites.</p>
-        </article>
-
-        <article class="rah-benefit-card">
-          <div class="rah-benefit-card__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="12" cy="8" r="3.5" />
-              <path d="M5 19.5c1.5-3.3 4.2-5 7-5s5.5 1.7 7 5" stroke-linecap="round" />
-            </svg>
-          </div>
-          <h3>Collaborative Co-Management</h3>
-          <p>Your patients return to your practice for ongoing primary and specialty management, with direct physician-to-physician communication.</p>
-        </article>
-
-        <article class="rah-benefit-card">
-          <div class="rah-benefit-card__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M6.5 4.5h3l1.3 3.7-1.9 1.4a11 11 0 005.5 5.5l1.4-1.9 3.7 1.3v3a1.5 1.5 0 01-1.6 1.5A14.5 14.5 0 015 6.1 1.5 1.5 0 016.5 4.5z" stroke-linejoin="round" />
-            </svg>
-          </div>
-          <h3>Direct Physician Line</h3>
-          <p>Reach our Interventional Radiology office directly at (954) 442-8346 or submit a callback request above.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 3: CANDIDACY & WORKUP -->
-  <section id="evaluation" class="rah-band">
-    <div class="rah-container">
-      <header class="rah-section-head">
-        <div class="rah-section-head__eyebrow">Referral Evaluation &amp; Workup</div>
-        <h2 class="rah-section-head__title">Candidacy &amp; Pre-Procedure Imaging</h2>
-        <p class="rah-section-head__sub">
-          Key clinical considerations and diagnostic imaging studies that streamline consultation and scheduling.
-        </p>
-      </header>
-
-      <div class="rah-grid-2">
-        <article class="rah-ref-card">
-          <h3 id="candidacy-title">Candidacy &amp; Co-Management</h3>
-          <ul class="rah-checklist" id="candidacy-list"></ul>
-        </article>
-
-        <article class="rah-ref-card">
-          <h3 id="workup-title">Pre-Procedure Imaging &amp; Workup</h3>
-          <ul class="rah-checklist" id="workup-list"></ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 4: 4-STEP REFERRAL TIMELINE -->
-  <section class="rah-band rah-band--slate">
-    <div class="rah-container">
-      <header class="rah-section-head">
-        <div class="rah-section-head__eyebrow">What to Expect</div>
-        <h2 class="rah-section-head__title">How a RAH Physician Referral Works</h2>
-        <p class="rah-section-head__sub">
-          A clear, four-step coordination pathway from initial office contact to post-procedure follow-up.
-        </p>
-      </header>
-
-      <div class="rah-timeline">
-        <div class="rah-step-card">
-          <div class="rah-step-num">1</div>
-          <div>
-            <h3>Direct Office Callback or Peer Phone Call</h3>
-            <p>Submit your practice contact details using the callback form above, or call our Interventional Radiology Medical Office directly at <a href="tel:+19544428346">(954) 442-8346</a>.</p>
-          </div>
-        </div>
-        <div class="rah-step-card">
-          <div class="rah-step-num">2</div>
-          <div>
-            <h3>Subspecialty Diagnostic Imaging Review</h3>
-            <p id="step-2-detail"></p>
-          </div>
-        </div>
-        <div class="rah-step-card">
-          <div class="rah-step-num">3</div>
-          <div>
-            <h3>Consultation &amp; Hospital-Backed Procedure</h3>
-            <p>Patients are evaluated at our Pembroke Pines IR Medical Office (500 N Hiatus Rd, Suite 200) and scheduled across Memorial Healthcare System hospitals with full hospital-grade safety monitoring.</p>
-          </div>
-        </div>
-        <div class="rah-step-card">
-          <div class="rah-step-num">4</div>
-          <div>
-            <h3>Prompt Reporting &amp; Return to Your Practice</h3>
-            <p>Consultation notes, procedural summaries, and follow-up imaging recommendations are communicated directly back to your office so longitudinal patient care remains seamless.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5: MEET OUR 12 INTERVENTIONAL RADIOLOGISTS + ABOUT RAH -->
-  <section id="physicians" class="rah-band">
-    <div class="rah-container">
-      <header class="rah-section-head">
-        <div class="rah-section-head__eyebrow">Your Care Team</div>
-        <h2 class="rah-section-head__title">Meet Our 12 Interventional Radiologists</h2>
-        <p class="rah-section-head__sub">
-          Part of Radiology Associates of Hollywood’s 73-provider Diagnostic &amp; Interventional Radiology practice serving Memorial Healthcare System.
-        </p>
-      </header>
-
-      <div class="rah-doc-grid" id="physicians-grid"></div>
-
-      <div style="text-align: center; margin-top: 26px;">
-        <a href="https://www.rahrad.com/our-physicians/" target="_blank" rel="noopener noreferrer" class="rah-btn rah-btn--navy">
-          VIEW ALL 73 RAH PHYSICIANS (DR &amp; IR) ↗
-        </a>
-      </div>
-
-      <div class="rah-practice-card">
-        <h3>About Radiology Associates of Hollywood</h3>
-        <p>
-          With unparalleled clinical expertise, our radiologists offer subspecialty reads, tailored reports, state-of-the-art imaging, fast turnaround, and 24/7 coverage across body imaging, breast imaging, interventional and vascular radiology, musculoskeletal imaging, neuroradiology, nuclear medicine/PET, and pediatric imaging.
-        </p>
-        <div class="rah-practice-cols">
-          <div>
-            <div class="rah-practice-label">Memorial Healthcare System Hospitals</div>
-            <p style="margin: 0 0 12px;">
-              Memorial Regional Hospital · Memorial Regional Hospital South · Memorial Hospital West · Memorial Hospital Miramar · Memorial Hospital Pembroke · Joe DiMaggio Children’s Hospital
-            </p>
-            <div class="rah-practice-label">Affiliated PET Imaging Centers</div>
-            <p style="margin: 0;">PET Imaging Institute of South Florida — Hollywood &amp; Pembroke Pines</p>
-          </div>
-          <div>
-            <div class="rah-practice-label">Outpatient IR Medical Office &amp; Scheduling</div>
-            <p style="margin: 0;">
-              500 N Hiatus Rd, Suite 200, Pembroke Pines, FL 33026<br />
-              Direct IR Line: <a href="tel:+19544428346" style="color: #8FD8F5;">(954) 442-8346</a><br />
-              RAH Administration: <a href="tel:+19544374800" style="color: #8FD8F5;">(954) 437-4800</a><br />
-              Practice Directory: <a href="https://www.rahrad.com/our-physicians/" target="_blank" rel="noopener noreferrer" style="color: #8FD8F5;">rahrad.com/our-physicians</a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 6: FAQ + BOTTOM CTA -->
-  <section id="faq" class="rah-band rah-band--slate">
-    <div class="rah-container">
-      <header class="rah-section-head">
-        <div class="rah-section-head__eyebrow">Common Questions</div>
-        <h2 class="rah-section-head__title">Frequently Asked Questions</h2>
-        <p class="rah-section-head__sub" id="faq-sub"></p>
-      </header>
-
-      <div class="rah-faq-list" id="faq-list"></div>
-
-      <div class="rah-bottom-cta" style="margin-top: 40px;">
-        <h2 id="bottom-cta-title">Ready to coordinate a GAE referral?</h2>
-        <p>Speak directly with our Interventional Radiology office or submit a callback request for our physician liaison team.</p>
-        <div class="rah-cta-row" style="justify-content: center; margin-top: 0;">
-          <a href="#refer-form" class="rah-btn rah-btn--cyan">REQUEST CALLBACK ↑</a>
-          <a href="tel:+19544428346" class="rah-btn rah-btn--navy">CALL (954) 442-8346</a>
-        </div>
-      </div>
-    </div>
-  </section>
+    </aside>
+  </main>
 
   <footer class="rah-footer">
     <div class="rah-container rah-footer__inner">
@@ -436,27 +424,41 @@
       const DEMO = window.RAH_DEMO;
       let currentKey = DEMO.getQueryParam('service') === 'uae' ? 'uae' : 'gae';
       const adSourceParam = DEMO.getQueryParam('source');
+      let showAllPhysicians = false;
 
       function updateLeadBadge() {
         const badge = document.getElementById('nav-lead-count');
         if (badge) badge.textContent = String(DEMO.getLeads().length);
       }
 
+      function getInitials(name) {
+        const clean = name.replace(/,.*$/, '').replace(/\bDr\.\s*/i, '').trim().split(/\s+/);
+        if (clean.length === 1) return clean[0].slice(0, 2).toUpperCase();
+        return (clean[0][0] + clean[clean.length - 1][0]).toUpperCase();
+      }
+
       function renderPhysicians() {
         const grid = document.getElementById('physicians-grid');
-        grid.innerHTML = DEMO.IR_PHYSICIANS.map(function (doc) {
+        grid.innerHTML = DEMO.IR_PHYSICIANS.map(function (doc, idx) {
+          const isExtra = !showAllPhysicians && idx >= 6;
           return (
-            '<article class="rah-doc-card">' +
-            '<div>' +
-            '<h3>' + DEMO.escapeHtml(doc.fullName) + '</h3>' +
-            '<div class="rah-doc-role">' + DEMO.escapeHtml(doc.role) + '</div>' +
-            '<p class="rah-doc-meta"><strong>Training / Fellowship:</strong> ' + DEMO.escapeHtml(doc.fellowship) + '</p>' +
-            '<p class="rah-doc-meta"><strong>Board Certification:</strong> ' + DEMO.escapeHtml(doc.board) + '</p>' +
-            '</div>' +
-            '<a class="rah-doc-link" href="' + DEMO.escapeHtml(doc.url) + '" target="_blank" rel="noopener noreferrer">View Full RAH Profile ↗</a>' +
+            '<article class="rah-doc-entry"' + (isExtra ? ' hidden' : '') + '>' +
+              '<div class="rah-doc-avatar" aria-hidden="true">' + getInitials(doc.fullName) + '</div>' +
+              '<div>' +
+                '<h3>' + DEMO.escapeHtml(doc.fullName) + '</h3>' +
+                '<div class="rah-doc-role">' + DEMO.escapeHtml(doc.role) + '</div>' +
+                '<p class="rah-doc-meta">' + DEMO.escapeHtml(doc.fellowship) + '</p>' +
+                '<a class="rah-doc-link" href="' + DEMO.escapeHtml(doc.url) + '" target="_blank" rel="noopener noreferrer">RAH Profile ↗</a>' +
+              '</div>' +
             '</article>'
           );
         }).join('');
+
+        const btn = document.getElementById('toggle-all-docs');
+        btn.setAttribute('aria-expanded', showAllPhysicians ? 'true' : 'false');
+        btn.textContent = showAllPhysicians
+          ? 'Show fewer physicians'
+          : 'Show all ' + DEMO.IR_PHYSICIANS.length + ' interventional radiologists';
       }
 
       function renderCondition() {
@@ -478,11 +480,20 @@
         document.getElementById('spec-intervention').textContent = c.intervention;
         document.getElementById('conditionKey').value = c.key;
 
+        const mainImg = document.getElementById('collage-main-img');
+        mainImg.src = c.ad.imageUrl;
+        mainImg.style.objectPosition = c.ad.objectPosition;
+
+        const subImg = document.getElementById('collage-sub-img');
+        const altSlide = c.ad.storySlides[1] || c.ad.storySlides[0];
+        subImg.src = altSlide.imageUrl;
+        subImg.style.objectPosition = altSlide.objectPosition;
+
         document.getElementById('referringName').placeholder = c.persona.doctorName;
         document.getElementById('practiceName').placeholder = c.persona.practice;
         document.getElementById('specialty').placeholder = c.persona.specialty;
 
-        document.getElementById('what-is-title').textContent = 'What is ' + c.shortName + '?';
+        document.getElementById('what-is-title').textContent = 'About ' + c.shortName;
         document.getElementById('what-is-sub').textContent =
           'Hospital-backed minimally invasive care integrated with RAH’s ' + c.drSubspecialties + ' diagnostic imaging team.';
 
@@ -514,18 +525,18 @@
           'Quick answers for referring physicians and coordinators considering ' + c.shortName + ' at RAH.';
 
         document.getElementById('faq-list').innerHTML = c.faqs
-          .map(function (faq) {
+          .map(function (faq, idx) {
             return (
-              '<article class="rah-faq-item">' +
-              '<h3>' + DEMO.escapeHtml(faq.q) + '</h3>' +
-              '<p>' + DEMO.escapeHtml(faq.a) + '</p>' +
-              '</article>'
+              '<details class="rah-faq-details"' + (idx === 0 ? ' open' : '') + '>' +
+                '<summary>' +
+                  '<span>' + DEMO.escapeHtml(faq.q) + '</span>' +
+                  '<span class="rah-faq-plus" aria-hidden="true">+</span>' +
+                '</summary>' +
+                '<p>' + DEMO.escapeHtml(faq.a) + '</p>' +
+              '</details>'
             );
           })
           .join('');
-
-        document.getElementById('bottom-cta-title').textContent =
-          'Ready to coordinate a ' + c.shortName + ' referral?';
 
         document.querySelectorAll('[data-cond-switch]').forEach(function (btn) {
           btn.classList.toggle('is-active', btn.getAttribute('data-cond-switch') === currentKey);
@@ -533,6 +544,11 @@
 
         updateLeadBadge();
       }
+
+      document.getElementById('toggle-all-docs').addEventListener('click', function () {
+        showAllPhysicians = !showAllPhysicians;
+        renderPhysicians();
+      });
 
       document.querySelectorAll('[data-cond-switch]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -605,12 +621,12 @@
           workEmail: workEmail,
           officePhone: officePhone,
           operationalNote: operationalNote || 'Please contact our office to coordinate a peer consultation.',
-          adSource: adSourceParam || ('Direct Referral Page · ' + c.shortName),
+          adSource: adSourceParam || ('Direct Referral Page: ' + c.shortName),
           isLiveSubmission: true
         };
 
         DEMO.saveLead(newLead);
-        window.location.href = '/outlook?lead=' + encodeURIComponent(newLead.id);
+        window.location.href = '/outlook?service=' + encodeURIComponent(conditionKey) + '&lead=' + encodeURIComponent(newLead.id);
       });
 
       const menuToggle = document.getElementById('demo-menu-toggle');
@@ -636,10 +652,40 @@
         }
       });
 
+      document.getElementById('demo-prev-step').addEventListener('click', function () {
+        window.location.href = DEMO.getStepUrl(2, currentKey);
+      });
+
+      document.getElementById('demo-next-step').addEventListener('click', function () {
+        window.location.href = DEMO.getStepUrl(4, currentKey);
+      });
+
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !menuDrawer.hidden) {
           setMenuOpen(false);
           menuToggle.focus();
+          return;
+        }
+        if (e.metaKey || e.ctrlKey || e.altKey || DEMO.isTypingTarget(document.activeElement)) {
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          window.location.href = DEMO.getStepUrl(4, currentKey);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          window.location.href = DEMO.getStepUrl(2, currentKey);
+        } else if (e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          setMenuOpen(menuDrawer.hidden);
+        } else if (e.key === 'g' || e.key === 'G') {
+          e.preventDefault();
+          currentKey = 'gae';
+          renderCondition();
+        } else if (e.key === 'u' || e.key === 'U') {
+          e.preventDefault();
+          currentKey = 'uae';
+          renderCondition();
         }
       });
 

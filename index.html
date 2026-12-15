@@ -8,25 +8,51 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="wild-page">
-  <!-- FLOATING HAMBURGER DEMO MENU -->
-  <button
-    type="button"
-    class="demo-fab"
-    id="demo-menu-toggle"
-    aria-label="Open demo menu"
-    aria-expanded="false"
-    aria-controls="demo-menu-drawer"
-  >
-    <svg id="demo-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-      <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
-    </svg>
-    <svg id="demo-icon-close" hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-      <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
-    </svg>
-  </button>
+  <!-- FLOATING DEMO DOCK (HAMBURGER + LEFT / RIGHT STEP ARROWS) -->
+  <div class="demo-dock" role="navigation" aria-label="Demo Controls">
+    <button
+      type="button"
+      class="demo-dock__btn"
+      id="demo-menu-toggle"
+      aria-label="Open demo menu (M)"
+      aria-expanded="false"
+      aria-controls="demo-menu-drawer"
+      title="Menu (M)"
+    >
+      <svg id="demo-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+      </svg>
+      <svg id="demo-icon-close" hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+      </svg>
+    </button>
+    <span class="demo-dock__sep" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="demo-dock__btn"
+      id="demo-prev-step"
+      aria-label="Previous demo step"
+      title="Previous step (Left Arrow)"
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="demo-dock__btn"
+      id="demo-next-step"
+      aria-label="Next demo step"
+      title="Next step (Right Arrow)"
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+        <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
 
   <aside id="demo-menu-drawer" class="demo-drawer" hidden aria-label="Demo Navigation">
     <div class="demo-drawer__section">
@@ -38,6 +64,7 @@
           <span>3. Outlook Email</span>
           <span class="demo-count-pill" id="nav-lead-count">2</span>
         </a>
+        <a href="/archive" class="demo-drawer__link">4. Legacy Content Archive</a>
       </div>
     </div>
 
@@ -56,11 +83,23 @@
     <div class="demo-drawer__section">
       <div class="demo-drawer__label">Platform</div>
       <div class="demo-pill-group" role="tablist" aria-label="Social Platform">
-        <button type="button" class="demo-pill-btn is-active" data-platform-btn="facebook" aria-selected="true">
+        <button type="button" class="demo-pill-btn" data-platform-btn="facebook" aria-selected="false">
           Facebook
         </button>
-        <button type="button" class="demo-pill-btn" data-platform-btn="instagram" aria-selected="false">
+        <button type="button" class="demo-pill-btn is-active" data-platform-btn="instagram" aria-selected="true">
           Instagram
+        </button>
+      </div>
+    </div>
+
+    <div class="demo-drawer__section" id="drawer-ig-format-section">
+      <div class="demo-drawer__label">IG Layout</div>
+      <div class="demo-pill-group" role="tablist" aria-label="Instagram Format">
+        <button type="button" class="demo-pill-btn is-active" data-ig-format-btn="feed" aria-selected="true">
+          Feed Carousel
+        </button>
+        <button type="button" class="demo-pill-btn" data-ig-format-btn="reel" aria-selected="false">
+          UGC Reel Video
         </button>
       </div>
     </div>
@@ -71,12 +110,20 @@
         Viewing as <strong>Dr. Marcus Vance, MD</strong> (Orthopedic Surgery).
       </p>
     </div>
+
+    <div class="demo-drawer__section">
+      <div class="demo-drawer__shortcuts">
+        <kbd class="demo-drawer__kbd">←</kbd> <kbd class="demo-drawer__kbd">→</kbd> step ·
+        <kbd class="demo-drawer__kbd">G</kbd>/<kbd class="demo-drawer__kbd">U</kbd> condition ·
+        <kbd class="demo-drawer__kbd">M</kbd> menu
+      </div>
+    </div>
   </aside>
 
   <!-- =====================================================================
        FACEBOOK DESKTOP FEED SHELL ("IN THE WILD")
        ===================================================================== -->
-  <main id="view-facebook" class="fb-shell">
+  <main id="view-facebook" class="fb-shell" hidden>
     <header class="fb-topbar" aria-label="Facebook Skeleton Header">
       <div class="fb-topbar__left">
         <div class="fb-logo-circle" aria-hidden="true">f</div>
@@ -283,7 +330,7 @@
         <div class="fb-rail-card">
           <div class="fb-rail-title">Targeting Preview</div>
           <p style="font-size: 12.5px; line-height: 1.5; color: #486581; margin: 0 0 10px;">
-            Delivered to local referring physicians across <strong>Broward &amp; North Miami-Dade</strong>—driving directly to RAH’s condition-specific referral page.
+            Delivered to local referring physicians across <strong>Broward &amp; North Miami-Dade</strong>, driving directly to RAH’s condition-specific referral page.
           </p>
           <div style="font-size: 11.5px; color: #00658A; font-weight: 700;" id="fb-rail-campaign">
             Campaign: RAH GAE Ortho &amp; Sports Med Outreach
@@ -302,57 +349,54 @@
   </main>
 
   <!-- =====================================================================
-       INSTAGRAM MOBILE FEED + 3-CARD STORY VIEW ("IN THE WILD")
+       INSTAGRAM SINGLE INTERACTIVE MOBILE PHONE ("IN THE WILD")
        ===================================================================== -->
-  <section id="view-instagram" class="ig-stage" hidden aria-label="Instagram Feed and Story In the Wild">
-    <!-- LEFT PHONE: INSTAGRAM IN-FEED AD -->
-    <div>
-      <div class="ig-col-title">Instagram Mobile Feed (In the Wild)</div>
-      <div class="ig-phone">
-        <div class="ig-statusbar">
-          <span>9:41</span>
-          <span>5G · 100%</span>
-        </div>
-        <div class="ig-header">
-          <span class="ig-wordmark">Instagram</span>
-          <span style="font-size: 12px; color: #65676B; font-weight: 600;" id="ig-handle-chip">@dr_marcus_vance</span>
-        </div>
+  <section id="view-instagram" class="ig-stage" aria-label="Instagram Mobile Phone Feed">
+    <div class="ig-phone" id="ig-phone">
+      <div class="ig-statusbar">
+        <span>9:41</span>
+        <div class="ig-notch" aria-hidden="true"></div>
+        <span>5G · 100%</span>
+      </div>
 
+      <div class="ig-header" id="ig-header">
+        <span class="ig-wordmark">Instagram</span>
+        <span style="font-size: 12px; color: #65676B; font-weight: 600;" id="ig-handle-chip">@dr_marcus_vance</span>
+      </div>
+
+      <!-- SCROLLABLE / DRAGGABLE MOBILE FEED -->
+      <div class="ig-feed-scroll" id="ig-feed-scroll">
         <!-- STORIES ROW -->
-        <div class="ig-stories-row" aria-hidden="true">
-          <div class="ig-story-bubble">
+        <div class="ig-stories-row" aria-label="Instagram Stories">
+          <button type="button" class="ig-story-bubble ig-story-bubble--btn" id="ig-open-story" aria-label="Open RAH Sponsored Story">
             <div class="ig-story-ring ig-story-ring--live">
               <div class="ig-story-ring__inner">
                 <img src="assets/rah-icon.png" alt="RAH" style="width: 28px; height: 28px; object-fit: contain;" />
               </div>
             </div>
             <span class="ig-story-name">rahrad_md</span>
-          </div>
-          <div class="ig-story-bubble">
+          </button>
+
+          <div class="ig-story-bubble" aria-hidden="true">
             <div class="ig-story-ring"><div class="ig-story-ring__inner" id="ig-peer-1">AA</div></div>
             <span class="ig-story-name">medical_news</span>
           </div>
-          <div class="ig-story-bubble">
+          <div class="ig-story-bubble" aria-hidden="true">
             <div class="ig-story-ring"><div class="ig-story-ring__inner">MH</div></div>
             <span class="ig-story-name">memorial_fl</span>
           </div>
-          <div class="ig-story-bubble">
+          <div class="ig-story-bubble" aria-hidden="true">
             <div class="ig-story-ring"><div class="ig-story-ring__inner">SF</div></div>
             <span class="ig-story-name">southfl_md</span>
           </div>
-        </div>
-
-        <!-- AMBIENT SKELETON POST PEEK -->
-        <div class="ig-skeleton-peek" aria-hidden="true">
-          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-            <span class="skel-circle skel-circle--sm"></span>
-            <span class="skel-line" style="width: 118px;"></span>
+          <div class="ig-story-bubble" aria-hidden="true">
+            <div class="ig-story-ring"><div class="ig-story-ring__inner">MD</div></div>
+            <span class="ig-story-name">broward_mds</span>
           </div>
-          <div class="skel-line skel-line--soft" style="width: 82%;"></div>
         </div>
 
-        <!-- LIVE SPONSORED RAH INSTAGRAM POST -->
-        <article aria-label="Sponsored Instagram Post from Radiology Associates of Hollywood">
+        <!-- LIVE SPONSORED RAH INSTAGRAM AD WITH SWIPEABLE 3-CARD CAROUSEL -->
+        <article class="ig-ad-post" aria-label="Sponsored Instagram Post from Radiology Associates of Hollywood">
           <div class="ig-ad-post__head">
             <div style="display: flex; align-items: center; gap: 9px;">
               <div class="fb-ad-avatar" style="width: 34px; height: 34px;">
@@ -366,12 +410,11 @@
             <span style="color: #65676B; font-weight: 700;">···</span>
           </div>
 
-          <div class="ig-ad-post__media">
-            <img id="ig-feed-img" src="assets/ads/geniculate-artery-embolization.jpg" alt="RAH Instagram Ad Visual" />
-            <div class="fb-ad-media__scrim" aria-hidden="true"></div>
-            <div class="fb-ad-media__bar" style="bottom: 10px; left: 12px; right: 12px;">
-              <span class="fb-ad-media__line" style="font-size: 14.5px;" id="ig-feed-line">MSK Knee MRI &amp; GAE Consults</span>
-            </div>
+          <div class="ig-carousel" id="ig-carousel">
+            <div class="ig-carousel__track" id="ig-carousel-track"></div>
+            <span class="ig-carousel__counter" id="ig-carousel-counter">1/3</span>
+            <button type="button" class="ig-carousel__arrow ig-carousel__arrow--prev" id="ig-carousel-prev" aria-label="Previous ad slide">‹</button>
+            <button type="button" class="ig-carousel__arrow ig-carousel__arrow--next" id="ig-carousel-next" aria-label="Next ad slide">›</button>
           </div>
 
           <a href="/refer?service=gae&source=Instagram+Feed+Ad" id="ig-feed-cta" class="ig-ad-post__cta-bar">
@@ -379,27 +422,185 @@
             <span>→</span>
           </a>
 
+          <div class="ig-post-actions">
+            <div class="ig-post-actions__left" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 20.5s-7.5-4.7-9.5-9.2C.9 7.6 3.3 4 6.8 4c2 0 3.8 1.1 5.2 2.8C13.4 5.1 15.2 4 17.2 4c3.5 0 5.9 3.6 4.3 7.3-2 4.5-9.5 9.2-9.5 9.2z" />
+              </svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 20.5l1.5-5.3A8.5 8.5 0 1121 11.5z" />
+              </svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M22 3L11 14M22 3l-7 19-4-9-9-4 20-6z" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <div class="ig-carousel__dots" id="ig-carousel-dots" role="tablist" aria-label="Ad Carousel Slides">
+              <button type="button" class="ig-carousel__dot is-active" data-carousel-dot="0" aria-label="Slide 1"></button>
+              <button type="button" class="ig-carousel__dot" data-carousel-dot="1" aria-label="Slide 2"></button>
+              <button type="button" class="ig-carousel__dot" data-carousel-dot="2" aria-label="Slide 3"></button>
+            </div>
+
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M6 4h12v17l-6-4-6 4V4z" stroke-linejoin="round" />
+            </svg>
+          </div>
+
           <div class="ig-ad-post__caption">
             <strong>rahrad_physicians</strong> <span id="ig-feed-caption"></span>
           </div>
         </article>
-      </div>
-    </div>
 
-    <!-- RIGHT PHONE: INSTAGRAM 3-CARD STORY AD -->
-    <div>
-      <div class="ig-col-title">Instagram Story (Tap-Through 3-Card Ad)</div>
-      <div class="ig-phone">
-        <div class="ig-story-phone">
-          <img id="ig-story-img" class="ig-story-bg" src="assets/ads/geniculate-artery-embolization.jpg" alt="RAH Instagram Story Slide" />
-          <div class="ig-story-scrim" aria-hidden="true"></div>
-
-          <div class="ig-story-top">
-            <div class="ig-story-bars" role="tablist" aria-label="Story Slide Indicator">
-              <button type="button" class="ig-story-bar is-active" data-story-dot="0" aria-label="Card 1"></button>
-              <button type="button" class="ig-story-bar" data-story-dot="1" aria-label="Card 2"></button>
-              <button type="button" class="ig-story-bar" data-story-dot="2" aria-label="Card 3"></button>
+        <!-- ORGANIC PEER POST BELOW (AAOS / ACOG) -->
+        <article class="ig-organic-post" aria-label="Ambient Organic Instagram Post">
+          <div class="ig-organic-post__head">
+            <div style="display: flex; align-items: center; gap: 9px;">
+              <div class="fb-peer-avatar" id="ig-organic-above-avatar" style="width: 30px; height: 30px; font-size: 11px;">AA</div>
+              <div>
+                <div style="font-size: 12.5px; font-weight: 700; color: #262626;" id="ig-organic-above-org">aaos_orthopedics</div>
+                <div style="font-size: 10.5px; color: #8E8E8E;">South Florida Medical Digest</div>
+              </div>
             </div>
+            <span style="color: #8E8E8E; font-weight: 700;">···</span>
+          </div>
+          <div class="ig-organic-post__media" id="ig-organic-above-topic">
+            Non-Surgical Knee OA Management · Clinical Digest
+          </div>
+          <div class="ig-organic-post__lines" aria-hidden="true">
+            <div class="skel-line" style="width: 84%;"></div>
+            <div class="skel-line skel-line--soft" style="width: 62%;"></div>
+          </div>
+        </article>
+
+        <!-- SECOND ORGANIC PEER POST BELOW -->
+        <article class="ig-organic-post" aria-label="Ambient Organic Instagram Post">
+          <div class="ig-organic-post__head">
+            <div style="display: flex; align-items: center; gap: 9px;">
+              <div class="fb-peer-avatar" id="ig-organic-below-avatar" style="width: 30px; height: 30px; font-size: 11px;">SF</div>
+              <div>
+                <div style="font-size: 12.5px; font-weight: 700; color: #262626;" id="ig-organic-below-org">sf_ortho_network</div>
+                <div style="font-size: 10.5px; color: #8E8E8E;">Broward Medical Network</div>
+              </div>
+            </div>
+            <span style="color: #8E8E8E; font-weight: 700;">···</span>
+          </div>
+          <div class="ig-organic-post__media" id="ig-organic-below-topic">
+            Broward County Grand Rounds · Next Thursday 7:00 AM
+          </div>
+          <div class="ig-organic-post__lines" aria-hidden="true">
+            <div class="skel-line" style="width: 78%;"></div>
+            <div class="skel-line skel-line--soft" style="width: 56%;"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE 9:16 PHYSICIAN UGC REEL VIDEO VIEW INSIDE THE SAME PHONE -->
+      <div class="ig-reel-view" id="ig-reel-view" hidden aria-label="RAH Physician UGC Reel Ad">
+        <img id="ig-reel-img" class="ig-reel-media" src="assets/ads/ugc-gae.png" alt="RAH Physician Creator Reel" />
+        <div class="ig-reel-scrim" aria-hidden="true"></div>
+
+        <div class="ig-reel-topbar">
+          <span class="ig-reel-topbar__title">Reels</span>
+          <span class="ig-reel-badge" id="ig-reel-beat-pill">Captions On · 1/4</span>
+        </div>
+
+        <button type="button" class="ig-reel-tap-toggle" id="ig-reel-tap-toggle" aria-label="Play or pause Reel">
+          <span class="ig-reel-play-pill" aria-hidden="true">▶</span>
+        </button>
+
+        <div class="ig-reel-rail">
+          <button type="button" class="ig-reel-action" id="ig-reel-like-btn" aria-label="Like Reel">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20.5s-7.5-4.7-9.5-9.2C.9 7.6 3.3 4 6.8 4c2 0 3.8 1.1 5.2 2.8C13.4 5.1 15.2 4 17.2 4c3.5 0 5.9 3.6 4.3 7.3-2 4.5-9.5 9.2-9.5 9.2z" />
+            </svg>
+            <span id="ig-reel-likes">1.4K</span>
+          </button>
+
+          <div class="ig-reel-action" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 20.5l1.5-5.3A8.5 8.5 0 1121 11.5z" />
+            </svg>
+            <span id="ig-reel-comments">68</span>
+          </div>
+
+          <div class="ig-reel-action" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 3L11 14M22 3l-7 19-4-9-9-4 20-6z" stroke-linejoin="round" />
+            </svg>
+            <span id="ig-reel-shares">312</span>
+          </div>
+
+          <img src="assets/rah-icon.png" alt="" class="ig-reel-disc" aria-hidden="true" width="30" height="30" />
+        </div>
+
+        <div class="ig-reel-bottom">
+          <div class="ig-reel-caption-card" id="ig-reel-caption-box">
+            <div class="ig-reel-caption-tag" id="ig-reel-caption-tag">0:00 · HOOK</div>
+            <div class="ig-reel-caption-text" id="ig-reel-caption-text"></div>
+          </div>
+
+          <div class="ig-reel-creator">
+            <div class="fb-ad-avatar" style="width: 28px; height: 28px; padding: 4px;">
+              <img src="assets/rah-icon.png" alt="RAH" width="20" height="20" />
+            </div>
+            <span class="ig-reel-creator__name" id="ig-reel-handle">rahrad_physicians</span>
+            <span class="ig-reel-sponsored">Sponsored</span>
+          </div>
+
+          <p class="ig-reel-desc" id="ig-reel-desc"></p>
+          <div class="ig-reel-audio" id="ig-reel-audio">♪ Original Audio · RAH Radiology POV</div>
+
+          <a href="/refer?service=gae&source=Instagram+UGC+Reel+Ad" id="ig-reel-cta" class="ig-reel-cta">
+            <span id="ig-reel-cta-text">Request Info</span>
+            <span>→</span>
+          </a>
+
+          <div class="ig-reel-progress" id="ig-reel-progress" role="tablist" aria-label="Reel Script Beats">
+            <button type="button" class="ig-reel-beat-btn is-active" data-reel-beat="0" aria-label="Hook 0:00"></button>
+            <button type="button" class="ig-reel-beat-btn" data-reel-beat="1" aria-label="Pain 0:04"></button>
+            <button type="button" class="ig-reel-beat-btn" data-reel-beat="2" aria-label="Fix 0:08"></button>
+            <button type="button" class="ig-reel-beat-btn" data-reel-beat="3" aria-label="CTA 0:12"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PINNED INSTAGRAM BOTTOM TAB BAR -->
+      <div class="ig-tabbar">
+        <button type="button" class="ig-tabbar__btn is-active" id="ig-tab-home" aria-label="Switch to Instagram Feed">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z" />
+          </svg>
+        </button>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <path d="M12 8v8M8 12h8" stroke-linecap="round" />
+        </svg>
+        <button type="button" class="ig-tabbar__btn" id="ig-tab-reels" aria-label="Switch to Instagram UGC Reel">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3" />
+            <path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+        <div class="fb-user-avatar" id="ig-tab-avatar" style="width: 24px; height: 24px; font-size: 9px;" aria-hidden="true">MV</div>
+      </div>
+      <div class="ig-home-indicator" aria-hidden="true"></div>
+
+      <!-- FULL-SCREEN 3-CARD STORY VIEWER OVERLAY INSIDE THE SAME PHONE -->
+      <div class="ig-story-overlay" id="ig-story-overlay" hidden aria-label="RAH Sponsored Instagram Story">
+        <img id="ig-story-img" class="ig-story-bg" src="assets/ads/geniculate-artery-embolization.jpg" alt="RAH Instagram Story Slide" />
+        <div class="ig-story-scrim" aria-hidden="true"></div>
+
+        <div class="ig-story-top">
+          <div class="ig-story-bars" role="tablist" aria-label="Story Slide Indicator">
+            <button type="button" class="ig-story-bar is-active" data-story-dot="0" aria-label="Card 1"></button>
+            <button type="button" class="ig-story-bar" data-story-dot="1" aria-label="Card 2"></button>
+            <button type="button" class="ig-story-bar" data-story-dot="2" aria-label="Card 3"></button>
+          </div>
+          <div class="ig-story-brand-row">
             <div class="ig-story-brand">
               <div class="fb-ad-avatar" style="width: 34px; height: 34px;">
                 <img src="assets/rah-icon.png" alt="RAH" width="24" height="24" />
@@ -409,21 +610,22 @@
                 <div style="font-size: 11px; color: rgba(255,255,255,0.78);" id="ig-story-counter">Sponsored · Card 1 of 3</div>
               </div>
             </div>
-          </div>
-
-          <div class="ig-story-bottom">
-            <div class="ig-story-headline" id="ig-story-headline">MSK MRI + Knee GAE.</div>
-            <div class="ig-story-sub" id="ig-story-sub">Subspecialty MSK Reads &amp; Embolization</div>
-            <a href="/refer?service=gae&source=Instagram+Story+Ad" id="ig-story-cta" class="ig-story-cta">
-              Request Info →
-            </a>
+            <button type="button" class="ig-story-close" id="ig-close-story" aria-label="Close Story">✕</button>
           </div>
         </div>
-      </div>
 
-      <div class="ig-story-controls">
-        <button type="button" class="ig-story-ctrl-btn" id="story-prev">← Prev Card</button>
-        <button type="button" class="ig-story-ctrl-btn" id="story-next">Next Card →</button>
+        <div class="ig-story-tap-zones">
+          <button type="button" class="ig-story-tap-zone" id="ig-story-tap-prev" aria-label="Previous story card"></button>
+          <button type="button" class="ig-story-tap-zone" id="ig-story-tap-next" aria-label="Next story card"></button>
+        </div>
+
+        <div class="ig-story-bottom">
+          <div class="ig-story-headline" id="ig-story-headline">MSK MRI + Knee GAE.</div>
+          <div class="ig-story-sub" id="ig-story-sub">Subspecialty MSK Reads &amp; Embolization</div>
+          <a href="/refer?service=gae&source=Instagram+Story+Ad" id="ig-story-cta" class="ig-story-cta">
+            Request Info →
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -433,12 +635,77 @@
     (function () {
       const DEMO = window.RAH_DEMO;
       let currentCondition = DEMO.getQueryParam('service') === 'uae' ? 'uae' : 'gae';
-      let currentPlatform = DEMO.getQueryParam('platform') === 'instagram' ? 'instagram' : 'facebook';
+      let currentPlatform = DEMO.getQueryParam('platform') === 'facebook' ? 'facebook' : 'instagram';
+      let currentIgFormat = DEMO.getQueryParam('igformat') === 'reel' ? 'reel' : 'feed';
       let storyIndex = 0;
+      let carouselIndex = 0;
+      let reelBeatIndex = 0;
+      let reelPaused = false;
+      let reelTimer = null;
 
       function updateLeadBadge() {
         const badge = document.getElementById('nav-lead-count');
         if (badge) badge.textContent = String(DEMO.getLeads().length);
+      }
+
+      function renderCarousel() {
+        const track = document.getElementById('ig-carousel-track');
+        const total = track.children.length || 3;
+        carouselIndex = ((carouselIndex % total) + total) % total;
+        track.style.transform = 'translateX(-' + carouselIndex * 100 + '%)';
+        document.getElementById('ig-carousel-counter').textContent = carouselIndex + 1 + '/' + total;
+        document.querySelectorAll('[data-carousel-dot]').forEach(function (dot, idx) {
+          dot.classList.toggle('is-active', idx === carouselIndex);
+        });
+      }
+
+      function stopReelLoop() {
+        if (reelTimer) {
+          window.clearInterval(reelTimer);
+          reelTimer = null;
+        }
+      }
+
+      function renderReelBeat() {
+        const c = DEMO.CONDITIONS[currentCondition];
+        const reel = c.ad.ugcReel;
+        const beats = reel.beats;
+        reelBeatIndex = ((reelBeatIndex % beats.length) + beats.length) % beats.length;
+        const beat = beats[reelBeatIndex];
+
+        document.getElementById('ig-reel-caption-tag').textContent = beat.tag;
+        document.getElementById('ig-reel-caption-text').textContent = beat.text;
+        document.getElementById('ig-reel-beat-pill').textContent =
+          'Captions On · ' + (reelBeatIndex + 1) + '/' + beats.length;
+
+        document.querySelectorAll('[data-reel-beat]').forEach(function (btn, idx) {
+          btn.classList.remove('is-done', 'is-active');
+          if (idx < reelBeatIndex) {
+            btn.classList.add('is-done');
+          } else if (idx === reelBeatIndex) {
+            // Restart CSS bar fill animation cleanly when switching beats
+            void btn.offsetWidth;
+            btn.classList.add('is-active');
+          }
+        });
+      }
+
+      function startReelLoop() {
+        stopReelLoop();
+        if (currentPlatform !== 'instagram' || currentIgFormat !== 'reel' || reelPaused) return;
+        reelTimer = window.setInterval(function () {
+          reelBeatIndex = (reelBeatIndex + 1) % 4;
+          renderReelBeat();
+        }, 4000);
+      }
+
+      function setStoryOpen(open) {
+        const overlay = document.getElementById('ig-story-overlay');
+        overlay.hidden = !open;
+        if (open) {
+          storyIndex = 0;
+          renderStory();
+        }
       }
 
       function renderStory() {
@@ -470,7 +737,7 @@
           DEMO.escapeHtml(c.persona.doctorName) +
           '</strong> (' +
           DEMO.escapeHtml(c.persona.specialty) +
-          ') — click the sponsored RAH ad in the feed to open the ' +
+          '). Click the sponsored RAH ad in the feed to open the ' +
           DEMO.escapeHtml(c.shortName) +
           ' landing page.';
 
@@ -507,17 +774,53 @@
         fbCta.href = fbHref;
         fbCta.textContent = c.ad.cta + ' →';
 
-        // Instagram Feed & Story
+        // Instagram Single Phone Feed & Story
         document.getElementById('ig-handle-chip').textContent =
           c.key === 'gae' ? '@dr_marcus_vance' : '@dr_elena_morales';
+        document.getElementById('ig-tab-avatar').textContent = c.persona.initials;
         document.getElementById('ig-peer-1').textContent = c.persona.organicPostAbove.initials;
-        const igFeedImg = document.getElementById('ig-feed-img');
-        igFeedImg.src = c.ad.imageUrl;
-        igFeedImg.style.objectPosition = c.ad.objectPosition;
-        document.getElementById('ig-feed-line').textContent = c.ad.imageLine;
+
+        document.getElementById('ig-organic-above-avatar').textContent = c.persona.organicPostAbove.initials;
+        document.getElementById('ig-organic-above-org').textContent = c.persona.organicPostAbove.handle;
+        document.getElementById('ig-organic-above-topic').textContent = c.persona.organicPostAbove.topic;
+
+        document.getElementById('ig-organic-below-avatar').textContent = c.persona.organicPostBelow.initials;
+        document.getElementById('ig-organic-below-org').textContent = c.persona.organicPostBelow.handle;
+        document.getElementById('ig-organic-below-topic').textContent = c.persona.organicPostBelow.topic;
+
+        document.getElementById('ig-carousel-track').innerHTML = c.ad.storySlides
+          .map(function (slide) {
+            return (
+              '<div class="ig-carousel__slide">' +
+                '<img src="' + DEMO.escapeHtml(slide.imageUrl) + '" alt="' + DEMO.escapeHtml(slide.headline) + '" style="object-position: ' + DEMO.escapeHtml(slide.objectPosition) + ';" />' +
+                '<div class="fb-ad-media__scrim" aria-hidden="true"></div>' +
+                '<div class="ig-carousel__slide-caption">' +
+                  '<div class="ig-carousel__slide-title">' + DEMO.escapeHtml(slide.headline) + '</div>' +
+                  '<div class="ig-carousel__slide-sub">' + DEMO.escapeHtml(slide.subline) + '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+
         document.getElementById('ig-feed-caption').textContent = c.ad.primaryText;
         document.getElementById('ig-feed-cta').href = igFeedHref;
         document.getElementById('ig-feed-cta-text').textContent = c.ad.cta;
+
+        // Instagram UGC Reel data
+        const reel = c.ad.ugcReel;
+        const igReelHref = '/refer?service=' + c.key + '&source=' + encodeURIComponent('Instagram UGC Reel Ad · ' + c.shortName);
+        document.getElementById('ig-reel-img').src = reel.imageUrl;
+        document.getElementById('ig-reel-img').alt = c.shortName + ' Physician Creator Reel';
+        document.getElementById('ig-reel-handle').textContent = reel.creatorHandle;
+        document.getElementById('ig-reel-desc').textContent = reel.caption;
+        document.getElementById('ig-reel-audio').textContent = '♪ ' + reel.audioLabel;
+        document.getElementById('ig-reel-likes').textContent = reel.likes;
+        document.getElementById('ig-reel-comments').textContent = reel.comments;
+        document.getElementById('ig-reel-shares').textContent = reel.shares;
+        document.getElementById('ig-reel-cta').href = igReelHref;
+        document.getElementById('ig-reel-cta-text').textContent = c.ad.cta;
+        document.getElementById('ig-reel-like-btn').classList.remove('is-liked');
 
         const igStoryCta = document.getElementById('ig-story-cta');
         igStoryCta.href = igStoryHref;
@@ -536,11 +839,37 @@
           btn.setAttribute('aria-selected', active ? 'true' : 'false');
         });
 
+        document.querySelectorAll('[data-ig-format-btn]').forEach((btn) => {
+          const active = btn.getAttribute('data-ig-format-btn') === currentIgFormat;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        document.getElementById('drawer-ig-format-section').hidden = currentPlatform !== 'instagram';
         document.getElementById('view-facebook').hidden = currentPlatform !== 'facebook';
         document.getElementById('view-instagram').hidden = currentPlatform !== 'instagram';
 
+        const isReel = currentPlatform === 'instagram' && currentIgFormat === 'reel';
+        document.getElementById('ig-phone').classList.toggle('ig-phone--reel', isReel);
+        document.getElementById('ig-header').hidden = isReel;
+        document.getElementById('ig-feed-scroll').hidden = isReel;
+        document.getElementById('ig-reel-view').hidden = !isReel;
+        document.getElementById('ig-tab-home').classList.toggle('is-active', !isReel);
+        document.getElementById('ig-tab-reels').classList.toggle('is-active', isReel);
+
+        carouselIndex = 0;
+        renderCarousel();
+        document.getElementById('ig-feed-scroll').scrollTop = 0;
+        setStoryOpen(false);
         storyIndex = 0;
         renderStory();
+
+        reelPaused = false;
+        reelBeatIndex = 0;
+        document.getElementById('ig-reel-view').classList.remove('is-paused');
+        renderReelBeat();
+        startReelLoop();
+
         updateLeadBadge();
       }
 
@@ -558,9 +887,139 @@
         });
       });
 
+      document.querySelectorAll('[data-ig-format-btn]').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          currentIgFormat = btn.getAttribute('data-ig-format-btn');
+          renderAll();
+        });
+      });
+
+      document.getElementById('ig-tab-home').addEventListener('click', function () {
+        if (currentIgFormat !== 'feed') {
+          currentIgFormat = 'feed';
+          renderAll();
+        }
+      });
+
+      document.getElementById('ig-tab-reels').addEventListener('click', function () {
+        if (currentIgFormat !== 'reel') {
+          currentIgFormat = 'reel';
+          renderAll();
+        }
+      });
+
+      document.getElementById('ig-reel-tap-toggle').addEventListener('click', function () {
+        reelPaused = !reelPaused;
+        document.getElementById('ig-reel-view').classList.toggle('is-paused', reelPaused);
+        if (reelPaused) {
+          stopReelLoop();
+        } else {
+          startReelLoop();
+        }
+      });
+
+      document.getElementById('ig-reel-like-btn').addEventListener('click', function () {
+        const btn = document.getElementById('ig-reel-like-btn');
+        btn.classList.toggle('is-liked');
+      });
+
+      document.querySelectorAll('[data-reel-beat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          reelBeatIndex = Number(btn.getAttribute('data-reel-beat')) || 0;
+          renderReelBeat();
+          startReelLoop();
+        });
+      });
+
       document.getElementById('fb-story-rah-tile').addEventListener('click', function () {
         currentPlatform = 'instagram';
         renderAll();
+        setStoryOpen(true);
+      });
+
+      // Vertical drag-to-scroll inside Instagram phone feed
+      const feedScroll = document.getElementById('ig-feed-scroll');
+      let isDraggingFeed = false;
+      let dragStartY = 0;
+      let dragStartScroll = 0;
+
+      feedScroll.addEventListener('mousedown', function (e) {
+        if (e.target.closest('a, button, .ig-carousel')) return;
+        isDraggingFeed = true;
+        dragStartY = e.clientY;
+        dragStartScroll = feedScroll.scrollTop;
+        feedScroll.classList.add('is-dragging');
+      });
+
+      window.addEventListener('mousemove', function (e) {
+        if (!isDraggingFeed) return;
+        feedScroll.scrollTop = dragStartScroll - (e.clientY - dragStartY);
+      });
+
+      window.addEventListener('mouseup', function () {
+        if (!isDraggingFeed) return;
+        isDraggingFeed = false;
+        feedScroll.classList.remove('is-dragging');
+      });
+
+      // Horizontal carousel buttons, dots, and pointer swipe
+      document.getElementById('ig-carousel-prev').addEventListener('click', function (e) {
+        e.stopPropagation();
+        carouselIndex -= 1;
+        renderCarousel();
+      });
+
+      document.getElementById('ig-carousel-next').addEventListener('click', function (e) {
+        e.stopPropagation();
+        carouselIndex += 1;
+        renderCarousel();
+      });
+
+      document.querySelectorAll('[data-carousel-dot]').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          carouselIndex = Number(dot.getAttribute('data-carousel-dot')) || 0;
+          renderCarousel();
+        });
+      });
+
+      const carouselEl = document.getElementById('ig-carousel');
+      let carouselSwipeX = null;
+
+      carouselEl.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button')) return;
+        carouselSwipeX = e.clientX;
+      });
+
+      carouselEl.addEventListener('pointerup', function (e) {
+        if (carouselSwipeX === null) return;
+        const dx = e.clientX - carouselSwipeX;
+        carouselSwipeX = null;
+        if (dx < -40) {
+          carouselIndex += 1;
+          renderCarousel();
+        } else if (dx > 40) {
+          carouselIndex -= 1;
+          renderCarousel();
+        }
+      });
+
+      // Story overlay open/close, tap zones, and pointer swipe
+      document.getElementById('ig-open-story').addEventListener('click', function () {
+        setStoryOpen(true);
+      });
+
+      document.getElementById('ig-close-story').addEventListener('click', function () {
+        setStoryOpen(false);
+      });
+
+      document.getElementById('ig-story-tap-prev').addEventListener('click', function () {
+        storyIndex = (storyIndex + 2) % 3;
+        renderStory();
+      });
+
+      document.getElementById('ig-story-tap-next').addEventListener('click', function () {
+        storyIndex = (storyIndex + 1) % 3;
+        renderStory();
       });
 
       document.querySelectorAll('[data-story-dot]').forEach((dot) => {
@@ -570,14 +1029,25 @@
         });
       });
 
-      document.getElementById('story-prev').addEventListener('click', function () {
-        storyIndex = (storyIndex + 2) % 3;
-        renderStory();
+      const storyOverlayEl = document.getElementById('ig-story-overlay');
+      let storySwipeX = null;
+
+      storyOverlayEl.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('a, button')) return;
+        storySwipeX = e.clientX;
       });
 
-      document.getElementById('story-next').addEventListener('click', function () {
-        storyIndex = (storyIndex + 1) % 3;
-        renderStory();
+      storyOverlayEl.addEventListener('pointerup', function (e) {
+        if (storySwipeX === null) return;
+        const dx = e.clientX - storySwipeX;
+        storySwipeX = null;
+        if (dx < -40) {
+          storyIndex = (storyIndex + 1) % 3;
+          renderStory();
+        } else if (dx > 40) {
+          storyIndex = (storyIndex + 2) % 3;
+          renderStory();
+        }
       });
 
       const menuToggle = document.getElementById('demo-menu-toggle');
@@ -603,10 +1073,69 @@
         }
       });
 
+      function goStep(delta) {
+        if (currentPlatform === 'instagram' && currentIgFormat === 'feed') {
+          if (delta > 0) {
+            currentIgFormat = 'reel';
+            renderAll();
+          } else {
+            window.location.href = DEMO.getStepUrl(5, currentCondition);
+          }
+          return;
+        }
+        if (currentPlatform === 'instagram' && currentIgFormat === 'reel') {
+          if (delta > 0) {
+            currentPlatform = 'facebook';
+            renderAll();
+          } else {
+            currentIgFormat = 'feed';
+            renderAll();
+          }
+          return;
+        }
+        if (delta > 0) {
+          window.location.href = DEMO.getStepUrl(3, currentCondition);
+        } else {
+          currentPlatform = 'instagram';
+          currentIgFormat = 'reel';
+          renderAll();
+        }
+      }
+
+      document.getElementById('demo-prev-step').addEventListener('click', function () {
+        goStep(-1);
+      });
+
+      document.getElementById('demo-next-step').addEventListener('click', function () {
+        goStep(1);
+      });
+
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !menuDrawer.hidden) {
           setMenuOpen(false);
           menuToggle.focus();
+          return;
+        }
+        if (e.metaKey || e.ctrlKey || e.altKey || DEMO.isTypingTarget(document.activeElement)) {
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goStep(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goStep(-1);
+        } else if (e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          setMenuOpen(menuDrawer.hidden);
+        } else if (e.key === 'g' || e.key === 'G') {
+          e.preventDefault();
+          currentCondition = 'gae';
+          renderAll();
+        } else if (e.key === 'u' || e.key === 'U') {
+          e.preventDefault();
+          currentCondition = 'uae';
+          renderAll();
         }
       });
 

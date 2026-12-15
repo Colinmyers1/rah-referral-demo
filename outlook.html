@@ -8,25 +8,51 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="outlook-page">
-  <!-- FLOATING HAMBURGER DEMO MENU -->
-  <button
-    type="button"
-    class="demo-fab"
-    id="demo-menu-toggle"
-    aria-label="Open demo menu"
-    aria-expanded="false"
-    aria-controls="demo-menu-drawer"
-  >
-    <svg id="demo-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-      <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
-    </svg>
-    <svg id="demo-icon-close" hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-      <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
-    </svg>
-  </button>
+  <!-- FLOATING DEMO DOCK (HAMBURGER + LEFT / RIGHT STEP ARROWS) -->
+  <div class="demo-dock" role="navigation" aria-label="Demo Controls">
+    <button
+      type="button"
+      class="demo-dock__btn"
+      id="demo-menu-toggle"
+      aria-label="Open demo menu (M)"
+      aria-expanded="false"
+      aria-controls="demo-menu-drawer"
+      title="Menu (M)"
+    >
+      <svg id="demo-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+      </svg>
+      <svg id="demo-icon-close" hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+      </svg>
+    </button>
+    <span class="demo-dock__sep" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="demo-dock__btn"
+      id="demo-prev-step"
+      aria-label="Previous demo step"
+      title="Previous step (Left Arrow)"
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="demo-dock__btn"
+      id="demo-next-step"
+      aria-label="Next demo step"
+      title="Next step (Right Arrow)"
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+        <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
 
   <aside id="demo-menu-drawer" class="demo-drawer" hidden aria-label="Demo Navigation">
     <div class="demo-drawer__section">
@@ -38,6 +64,7 @@
           <span>3. Outlook Email</span>
           <span class="demo-count-pill" id="nav-lead-count">2</span>
         </a>
+        <a href="/archive" class="demo-drawer__link">4. Legacy Content Archive</a>
       </div>
     </div>
 
@@ -46,6 +73,13 @@
       <a href="/refer" class="demo-drawer__link is-active" style="justify-content: center;">
         + Submit Another Lead Form
       </a>
+    </div>
+
+    <div class="demo-drawer__section">
+      <div class="demo-drawer__shortcuts">
+        <kbd class="demo-drawer__kbd">←</kbd> <kbd class="demo-drawer__kbd">→</kbd> step ·
+        <kbd class="demo-drawer__kbd">M</kbd> menu
+      </div>
     </div>
   </aside>
 
@@ -73,26 +107,6 @@
       <div class="outlook-avatar" title="RAH Referral Coordinator">RC</div>
     </div>
   </header>
-
-  <!-- OUTLOOK COMMAND RIBBON -->
-  <div class="outlook-ribbon" role="toolbar" aria-label="Outlook Actions">
-    <div class="outlook-ribbon__actions">
-      <button type="button" class="outlook-btn outlook-btn--primary" id="btn-mark-scheduled">
-        ✓ Mark Callback Scheduled
-      </button>
-      <a href="tel:+19545550182" class="outlook-btn" id="btn-ribbon-call">
-        Call Referring Office
-      </a>
-      <button type="button" class="outlook-btn" id="btn-copy-summary">
-        Copy Referral Summary
-      </button>
-    </div>
-
-    <div class="outlook-ribbon__actions">
-      <a href="/refer?service=gae" class="outlook-btn">Test GAE Form</a>
-      <a href="/refer?service=uae" class="outlook-btn">Test UAE Form</a>
-    </div>
-  </div>
 
   <!-- OUTLOOK 3-PANE WORKSPACE -->
   <main class="outlook-workspace">
@@ -146,7 +160,7 @@
           <span class="outlook-msg__sender">Memorial Regional IR Scheduling</span>
           <span class="outlook-msg__time">Yesterday</span>
         </div>
-        <div class="outlook-msg__subject">Angiography Suite Block Schedule — Next Week</div>
+        <div class="outlook-msg__subject">Angiography Suite Block Schedule: Next Week</div>
         <div class="outlook-msg__preview">Updated outpatient consultation blocks for Pembroke Pines IR office...</div>
       </div>
 
@@ -200,9 +214,6 @@
         document.getElementById('folder-unread-count').textContent = String(unreadCount || leads.length);
         document.getElementById('folder-total-count').textContent = String(leads.length);
 
-        const callBtn = document.getElementById('btn-ribbon-call');
-        callBtn.href = 'tel:' + current.officePhone.replace(/[^+\d]/g, '');
-
         // Render Message List
         const listEl = document.getElementById('outlook-message-list');
         listEl.innerHTML = leads.map(function (lead) {
@@ -240,11 +251,11 @@
         const isScheduled = current.status === 'Callback Scheduled';
         const phoneHref = 'tel:' + current.officePhone.replace(/[^+\d]/g, '');
         const mailHref = 'mailto:' + encodeURIComponent(current.workEmail) +
-          '?subject=' + encodeURIComponent('RAH Physician Referral Follow-Up — ' + current.conditionLabel);
+          '?subject=' + encodeURIComponent('RAH Physician Referral Follow-Up: ' + current.conditionLabel);
 
         document.getElementById('reading-pane').innerHTML =
           '<div class="outlook-mail-subject">' +
-            '<h1>[New Physician Referral] ' + DEMO.escapeHtml(current.conditionLabel) + ' — ' + DEMO.escapeHtml(current.referringName) + '</h1>' +
+            '<h1>[New Physician Referral] ' + DEMO.escapeHtml(current.conditionLabel) + ' (' + DEMO.escapeHtml(current.referringName) + ')</h1>' +
             '<span class="outlook-status-badge' + (isScheduled ? ' outlook-status-badge--done' : '') + '">' + DEMO.escapeHtml(current.status) + '</span>' +
           '</div>' +
 
@@ -293,37 +304,11 @@
               '</div>' +
 
               '<div class="rah-email-footer-note">' +
-                'Practice contact details only — no patient medical records were collected on the web form. Coordinate clinical records and scheduling directly via RAH Interventional Radiology at (954) 442-8346.' +
+                'Practice contact details only. No patient medical records were collected on the web form. Coordinate clinical records and scheduling directly via RAH Interventional Radiology at (954) 442-8346.' +
               '</div>' +
             '</div>' +
           '</div>';
       }
-
-      document.getElementById('btn-mark-scheduled').addEventListener('click', function () {
-        const current = getSelectedLead();
-        leads = DEMO.updateLeadStatus(current.id, 'Callback Scheduled');
-        render();
-        showToast('Marked ' + current.referringName + ' as Callback Scheduled');
-      });
-
-      document.getElementById('btn-copy-summary').addEventListener('click', function () {
-        const c = getSelectedLead();
-        const text =
-          'RAH Physician Referral (' + c.conditionLabel + ')\n' +
-          'Physician: ' + c.referringName + '\n' +
-          'Practice: ' + c.practiceName + ' (' + c.specialty + ')\n' +
-          'Phone: ' + c.officePhone + '\n' +
-          'Email: ' + c.workEmail + '\n' +
-          'Note: ' + c.operationalNote + '\n' +
-          'Source: ' + c.adSource;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast('Referral summary copied to clipboard');
-          });
-        } else {
-          showToast('Summary ready for ' + c.referringName);
-        }
-      });
 
       const menuToggle = document.getElementById('demo-menu-toggle');
       const menuDrawer = document.getElementById('demo-menu-drawer');
@@ -348,10 +333,34 @@
         }
       });
 
+      const condKey = DEMO.getQueryParam('service') === 'uae' ? 'uae' : 'gae';
+
+      document.getElementById('demo-prev-step').addEventListener('click', function () {
+        window.location.href = DEMO.getStepUrl(3, condKey);
+      });
+
+      document.getElementById('demo-next-step').addEventListener('click', function () {
+        window.location.href = DEMO.getStepUrl(5, condKey);
+      });
+
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !menuDrawer.hidden) {
           setMenuOpen(false);
           menuToggle.focus();
+          return;
+        }
+        if (e.metaKey || e.ctrlKey || e.altKey || DEMO.isTypingTarget(document.activeElement)) {
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          window.location.href = DEMO.getStepUrl(5, condKey);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          window.location.href = DEMO.getStepUrl(3, condKey);
+        } else if (e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          setMenuOpen(menuDrawer.hidden);
         }
       });
 

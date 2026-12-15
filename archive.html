@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>4. Legacy Content Archive | Radiology Associates of Hollywood</title>
+  <meta name="description" content="Legacy Radiology Associates of Hollywood website copy, visual site snapshots, and patient outcome stories presented on one page with historical domain attribution." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body class="rah-dls-page">
+  <!-- FLOATING DEMO DOCK (HAMBURGER + LEFT / RIGHT STEP ARROWS) -->
+  <div class="demo-dock" role="navigation" aria-label="Demo Controls">
+    <button
+      type="button"
+      class="demo-dock__btn"
+      id="demo-menu-toggle"
+      aria-label="Open demo menu (M)"
+      aria-expanded="false"
+      aria-controls="demo-menu-drawer"
+      title="Menu (M)"
+    >
+      <svg id="demo-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+      </svg>
+      <svg id="demo-icon-close" hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+      </svg>
+    </button>
+    <span class="demo-dock__sep" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="demo-dock__btn"
+      id="demo-prev-step"
+      aria-label="Previous demo step"
+      title="Previous step (Left Arrow)"
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="demo-dock__btn"
+      id="demo-next-step"
+      aria-label="Next demo step"
+      title="Next step (Right Arrow)"
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+        <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+
+  <aside id="demo-menu-drawer" class="demo-drawer" hidden aria-label="Demo Navigation">
+    <div class="demo-drawer__section">
+      <div class="demo-drawer__label">Demo Pages</div>
+      <div class="demo-drawer__links">
+        <a href="/" id="nav-step-1" class="demo-drawer__link">1. Doctor’s Feed (In the Wild)</a>
+        <a href="/refer" id="nav-step-2" class="demo-drawer__link">2. Referral Landing Page</a>
+        <a href="/outlook" class="demo-drawer__link">
+          <span>3. Outlook Email</span>
+          <span class="demo-count-pill" id="nav-lead-count">2</span>
+        </a>
+        <a href="/archive" class="demo-drawer__link is-active">4. Legacy Content Archive</a>
+      </div>
+    </div>
+
+    <div class="demo-drawer__section">
+      <div class="demo-drawer__shortcuts">
+        <kbd class="demo-drawer__kbd">←</kbd> <kbd class="demo-drawer__kbd">→</kbd> step ·
+        <kbd class="demo-drawer__kbd">M</kbd> menu
+      </div>
+    </div>
+  </aside>
+
+  <!-- MINIMAL AIRY HEADER -->
+  <header class="rah-header">
+    <div class="rah-container rah-header__inner">
+      <a href="/refer" class="rah-header__logo" aria-label="Radiology Associates of Hollywood">
+        <img src="assets/rah-logo.png" alt="Radiology Associates of Hollywood, a Radiology Partners practice" width="215" height="54" />
+      </a>
+      <nav class="rah-header__nav" aria-label="Archive Page Sections">
+        <a href="#screenshots">Screenshots</a>
+        <a href="#fibroid">Fibroid Center</a>
+        <a href="#io">Oncology</a>
+        <a href="#vein">Vein Center</a>
+        <a href="#rahrad">rahrad.com</a>
+        <a href="tel:+19544428346" class="rah-header__phone">Call (954) 442-8346</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="rah-container rah-archive-main">
+    <header aria-labelledby="archive-title">
+      <div class="rah-source-pill">Historical RAH Archive (2007 to 2025)</div>
+      <h1 id="archive-title" class="rah-listing-title">Legacy Content Archive</h1>
+      <div class="rah-listing-meta">
+        <span>All recovered historical RAH website copy, visual site snapshots, and outcome stories shown on one page.</span>
+        <div class="rah-listing-meta__links">
+          <a href="/refer" id="back-to-refer-link">Back to Referral Landing Page</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 4-COLUMN OPEN SUMMARY STATS -->
+    <section class="rah-archive-stats" id="archive-stats" aria-label="Historical Archive Summary"></section>
+
+    <!-- QUICK ON-PAGE JUMP BAR -->
+    <nav class="rah-archive-jumpbar" aria-label="Jump to Archive Section">
+      <a href="#screenshots" class="rah-jump-pill">Site Screenshots</a>
+      <a href="#fibroid" class="rah-jump-pill">Fibroid Center</a>
+      <a href="#io" class="rah-jump-pill">Interventional Oncology</a>
+      <a href="#vein" class="rah-jump-pill">Laser Vein Center</a>
+      <a href="#rahrad" class="rah-jump-pill">Legacy rahrad.com</a>
+    </nav>
+
+    <!-- HISTORICAL SITE SCREENSHOTS FOR BRIEF VISUAL REFERENCE -->
+    <section id="screenshots" class="rah-shots-section" aria-labelledby="shots-heading">
+      <div class="rah-legacy-group__head">
+        <div>
+          <h2 id="shots-heading" class="rah-dls-section-title">Historical Site Snapshots</h2>
+          <p class="rah-dls-section-sub">Brief visual reference of RAH’s former websites. Click any capture to enlarge.</p>
+        </div>
+        <span class="rah-source-cite">2007 to 2017 Desktop Captures</span>
+      </div>
+      <div class="rah-shots-grid rah-shots-grid--3" id="archive-shots"></div>
+    </section>
+
+    <!-- ALL RECOVERED HISTORICAL CONTENT BY SITE ON ONE PAGE -->
+    <div id="legacy-content"></div>
+  </main>
+
+  <!-- SCREENSHOT ENLARGE LIGHTBOX MODAL -->
+  <div id="shot-modal" class="rah-shot-modal" hidden role="dialog" aria-modal="true" aria-labelledby="shot-modal-title">
+    <div class="rah-shot-modal__dialog">
+      <button type="button" class="rah-video-modal__close" id="shot-modal-close" aria-label="Close site snapshot">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="rah-shot-modal__media">
+        <img id="shot-modal-img" src="" alt="" />
+      </div>
+      <div class="rah-shot-modal__body">
+        <h3 id="shot-modal-title"></h3>
+        <p id="shot-modal-caption"></p>
+        <div class="rah-source-cite" id="shot-modal-source"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="rah-footer">
+    <div class="rah-container rah-footer__inner">
+      <span>© 2026 Radiology Associates of Hollywood · A Radiology Partners Practice</span>
+      <span>Serving Memorial Healthcare System Across South Florida · <a href="https://www.rahrad.com" target="_blank" rel="noopener noreferrer">rahrad.com</a></span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const DEMO = window.RAH_DEMO;
+      const ARCHIVE = DEMO.WAYBACK_ARCHIVE;
+      const condKey = DEMO.getQueryParam('service') === 'uae' ? 'uae' : 'gae';
+
+      document.getElementById('nav-step-1').href = '/?service=' + condKey;
+      document.getElementById('nav-step-2').href = '/refer?service=' + condKey;
+      document.getElementById('back-to-refer-link').href = '/refer?service=' + condKey;
+      document.getElementById('nav-lead-count').textContent = String(DEMO.getLeads().length);
+
+      document.getElementById('archive-stats').innerHTML = ARCHIVE.summaryStats
+        .map(function (stat) {
+          return (
+            '<div class="rah-archive-stat">' +
+              '<div class="rah-archive-stat__val">' + DEMO.escapeHtml(stat.value) + '</div>' +
+              '<div class="rah-archive-stat__label">' + DEMO.escapeHtml(stat.label) + '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+
+      document.getElementById('archive-shots').innerHTML = (ARCHIVE.siteScreenshots || [])
+        .map(function (shot) {
+          return (
+            '<button type="button" class="rah-shot-card" data-shot-id="' + DEMO.escapeHtml(shot.id) + '">' +
+              '<div class="rah-shot-frame">' +
+                '<div class="rah-shot-chrome">' +
+                  '<span class="rah-shot-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
+                  '<span class="rah-shot-domain">' + DEMO.escapeHtml(shot.sourceDomain) + '</span>' +
+                '</div>' +
+                '<div class="rah-shot-img">' +
+                  '<img src="' + DEMO.escapeHtml(shot.imageUrl) + '" alt="' + DEMO.escapeHtml(shot.title) + ' historical screenshot" loading="lazy" />' +
+                '</div>' +
+              '</div>' +
+              '<div class="rah-shot-body">' +
+                '<h3>' + DEMO.escapeHtml(shot.title) + '</h3>' +
+                '<p>' + DEMO.escapeHtml(shot.caption) + '</p>' +
+                '<div class="rah-source-cite">Source: ' + DEMO.escapeHtml(shot.sourceDomain) + ' · ' + DEMO.escapeHtml(shot.year) + '</div>' +
+              '</div>' +
+            '</button>'
+          );
+        })
+        .join('');
+
+      document.getElementById('legacy-content').innerHTML = ARCHIVE.domainGroups
+        .map(function (group) {
+          const articlesHtml = group.articles
+            .map(function (art) {
+              const parasHtml = (art.paragraphs || [])
+                .map(function (p) {
+                  return '<p>' + DEMO.escapeHtml(p) + '</p>';
+                })
+                .join('');
+
+              const compareHtml = art.comparisons && art.comparisons.length
+                ? '<div class="rah-compare-grid">' +
+                    art.comparisons
+                      .map(function (item) {
+                        return (
+                          '<div class="rah-compare-item">' +
+                            '<h4>' + DEMO.escapeHtml(item.name) + '</h4>' +
+                            '<p>' + DEMO.escapeHtml(item.detail) + '</p>' +
+                          '</div>'
+                        );
+                      })
+                      .join('') +
+                  '</div>'
+                : '';
+
+              return (
+                '<article class="rah-legacy-article' + (art.fullWidth ? ' is-full' : '') + '">' +
+                  '<h3>' + DEMO.escapeHtml(art.title) + '</h3>' +
+                  '<div class="rah-prose">' + parasHtml + '</div>' +
+                  compareHtml +
+                  '<div class="rah-source-cite">Source: ' + DEMO.escapeHtml(art.sourceDomain) + ' · ' + DEMO.escapeHtml(art.year) + '</div>' +
+                '</article>'
+              );
+            })
+            .join('');
+
+          const storiesHtml = group.patientStories && group.patientStories.length
+            ? '<div class="rah-stories-block">' +
+                '<div class="rah-stories-block__head">' +
+                  '<h3>Recovered Patient Stories</h3>' +
+                  '<span class="rah-source-cite">Source: southfloridainterventionaloncologycenter.com · 2016</span>' +
+                '</div>' +
+                '<div class="rah-quote-grid">' +
+                  group.patientStories
+                    .map(function (story) {
+                      return (
+                        '<blockquote class="rah-quote-card">' +
+                          '<div class="rah-quote-card__proc">' + DEMO.escapeHtml(story.procedure) + '</div>' +
+                          '<p>“' + DEMO.escapeHtml(story.quote) + '”</p>' +
+                          '<footer>' +
+                            '<strong>' + DEMO.escapeHtml(story.attribution) + '</strong>' +
+                            '<span class="rah-source-cite">Source: ' + DEMO.escapeHtml(story.sourceDomain) + ' · ' + DEMO.escapeHtml(story.year) + '</span>' +
+                          '</footer>' +
+                        '</blockquote>'
+                      );
+                    })
+                    .join('') +
+                '</div>' +
+              '</div>'
+            : '';
+
+          return (
+            '<section id="' + DEMO.escapeHtml(group.id) + '" class="rah-legacy-group" aria-labelledby="group-title-' + DEMO.escapeHtml(group.id) + '">' +
+              '<div class="rah-legacy-group__head">' +
+                '<div>' +
+                  '<h2 id="group-title-' + DEMO.escapeHtml(group.id) + '" class="rah-dls-section-title">' + DEMO.escapeHtml(group.title) + '</h2>' +
+                  '<p class="rah-dls-section-sub">' + DEMO.escapeHtml(group.subtitle) + '</p>' +
+                '</div>' +
+                '<span class="rah-source-cite">' + DEMO.escapeHtml(group.sourceDomain) + ' · ' + DEMO.escapeHtml(group.years) + '</span>' +
+              '</div>' +
+              '<div class="rah-legacy-articles">' + articlesHtml + '</div>' +
+              storiesHtml +
+            '</section>'
+          );
+        })
+        .join('');
+
+      const shotModal = document.getElementById('shot-modal');
+      const shotModalClose = document.getElementById('shot-modal-close');
+      const shotModalImg = document.getElementById('shot-modal-img');
+      const shotModalTitle = document.getElementById('shot-modal-title');
+      const shotModalCaption = document.getElementById('shot-modal-caption');
+      const shotModalSource = document.getElementById('shot-modal-source');
+      let lastTriggerBtn = null;
+
+      function openShotModal(shotId, triggerBtn) {
+        const shot = (ARCHIVE.siteScreenshots || []).find(function (s) { return s.id === shotId; });
+        if (!shot) return;
+        lastTriggerBtn = triggerBtn || null;
+        shotModalImg.src = shot.imageUrl;
+        shotModalImg.alt = shot.title + ' historical screenshot';
+        shotModalTitle.textContent = shot.title;
+        shotModalCaption.textContent = shot.caption;
+        shotModalSource.textContent = 'Source: ' + shot.sourceDomain + ' · ' + shot.year;
+        shotModal.hidden = false;
+        shotModalClose.focus();
+      }
+
+      function closeShotModal() {
+        if (shotModal.hidden) return;
+        shotModal.hidden = true;
+        if (lastTriggerBtn && typeof lastTriggerBtn.focus === 'function') {
+          lastTriggerBtn.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-shot-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openShotModal(btn.getAttribute('data-shot-id'), btn);
+        });
+      });
+
+      shotModalClose.addEventListener('click', closeShotModal);
+      shotModal.addEventListener('click', function (e) {
+        if (e.target === shotModal) {
+          closeShotModal();
+        }
+      });
+
+      const menuToggle = document.getElementById('demo-menu-toggle');
+      const menuDrawer = document.getElementById('demo-menu-drawer');
+      const iconOpen = document.getElementById('demo-icon-open');
+      const iconClose = document.getElementById('demo-icon-close');
+
+      function setMenuOpen(open) {
+        menuDrawer.hidden = !open;
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        iconOpen.hidden = open;
+        iconClose.hidden = !open;
+      }
+
+      menuToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setMenuOpen(menuDrawer.hidden);
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!menuDrawer.hidden && !menuDrawer.contains(e.target) && !menuToggle.contains(e.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.getElementById('demo-prev-step').addEventListener('click', function () {
+        window.location.href = DEMO.getStepUrl(4, condKey);
+      });
+
+      document.getElementById('demo-next-step').addEventListener('click', function () {
+        window.location.href = DEMO.getStepUrl(0, condKey);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (!shotModal.hidden) {
+            closeShotModal();
+            return;
+          }
+          if (!menuDrawer.hidden) {
+            setMenuOpen(false);
+            menuToggle.focus();
+            return;
+          }
+        }
+        if (e.metaKey || e.ctrlKey || e.altKey || DEMO.isTypingTarget(document.activeElement)) {
+          return;
+        }
+        if (!shotModal.hidden) {
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          window.location.href = DEMO.getStepUrl(0, condKey);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          window.location.href = DEMO.getStepUrl(4, condKey);
+        } else if (e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          setMenuOpen(menuDrawer.hidden);
+        }
+      });
+
+      menuDrawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

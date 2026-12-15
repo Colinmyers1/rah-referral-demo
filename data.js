@@ -15,7 +15,7 @@ window.RAH_DEMO = (function () {
       intervention: 'Targeted Genicular Arterial Embolization',
       drSubspecialties: 'Musculoskeletal (MSK) Radiology',
       referringSpecialties: 'Orthopedic Surgery, Sports Medicine, Physical Medicine & Rehabilitation (PM&R), Primary Care & Rheumatology',
-      modalities: 'Geniculate Artery Embolization (GAE) — Image-Guided Endovascular Embolization',
+      modalities: 'Geniculate Artery Embolization (GAE): Image-Guided Endovascular Embolization',
       howItWorks: [
         'Geniculate Artery Embolization (GAE) is offered by Radiology Associates of Hollywood in collaboration with South Florida orthopedic surgeons, sports medicine specialists, and PM&R physicians for symptomatic knee osteoarthritis.',
         'RAH Musculoskeletal (MSK) diagnostic radiologists and Interventional Radiologists review knee radiographs and MRI studies together to guide patient selection and co-management.',
@@ -70,10 +70,10 @@ window.RAH_DEMO = (function () {
         id: 'rah_gae_01',
         campaign: 'RAH GAE Ortho & Sports Med Outreach',
         primaryText:
-          'Knee OA patients not ready for joint replacement? Partner with RAH’s 70+ MSK Diagnostic & Interventional Radiologists for high-field knee MRI & GAE peer consults across Memorial Healthcare System.',
-        imageLine: 'MSK Knee MRI & GAE Consults',
-        headline: 'Ortho–Radiology Knee Consults',
-        desc: 'Memorial Healthcare System · (954) 442-8346',
+          'When your knee OA patient has failed PT, NSAIDs, and their 4th steroid injection, but still isn’t ready for a total knee. Skip the “correlate clinically” sign-off. Connect directly with RAH’s 70+ MSK Diagnostic & Interventional Radiologists at Memorial Healthcare System for Geniculate Artery Embolization (GAE).',
+        imageLine: 'Yes, We Left the Dark Reading Room.',
+        headline: 'Direct Ortho–Radiology GAE Consults',
+        desc: '73 RAH Radiologists · Memorial · (954) 442-8346',
         cta: 'Request Info',
         imageUrl: 'assets/ads/geniculate-artery-embolization.jpg',
         objectPosition: '64% 18%',
@@ -81,22 +81,50 @@ window.RAH_DEMO = (function () {
           {
             imageUrl: 'assets/ads/geniculate-artery-embolization.jpg',
             objectPosition: '66% 18%',
-            headline: 'MSK MRI + Knee GAE.',
-            subline: 'Subspecialty MSK Reads & Embolization'
+            headline: 'Yes, we left the dark room.',
+            subline: 'MSK Knee MRI + GAE Peer Consults for Ortho'
           },
           {
             imageUrl: 'assets/ads/prostate-artery-embolization.jpg',
             objectPosition: '52% 20%',
-            headline: '70+ RAH Radiologists.',
-            subline: 'MSK DR & IR · 6 Memorial Hospitals'
+            headline: 'No “Correlate Clinically.”',
+            subline: '73 RAH DR & IR Radiologists · 6 Memorial Hospitals'
           },
           {
             imageUrl: 'assets/ads/interventional-spine.jpg',
             objectPosition: '62% 20%',
-            headline: 'Direct Physician Line.',
-            subline: '(954) 442-8346 · Tap to Connect'
+            headline: 'Skip the Phone Tree.',
+            subline: 'Direct MD-to-MD Line · (954) 442-8346'
           }
-        ]
+        ],
+        ugcReel: {
+          imageUrl: 'assets/ads/ugc-gae.png',
+          creatorHandle: 'rahrad_physicians',
+          audioLabel: 'Original Audio · RAH Radiology POV',
+          likes: '1.4K',
+          comments: '68',
+          shares: '312',
+          caption:
+            'Wait, radiologists actually pick up the phone? 😅 Partner directly with RAH’s 73 MSK & IR physicians across Memorial Healthcare System for GAE knee OA consults.',
+          beats: [
+            {
+              tag: '0:00 · HOOK',
+              text: 'POV: A radiologist actually left the dark reading room to talk to Ortho.'
+            },
+            {
+              tag: '0:04 · THE PAIN',
+              text: 'Knee OA patient failed PT, failed NSAIDs, failed injection #4, and is still not ready for a total knee.'
+            },
+            {
+              tag: '0:08 · THE FIX',
+              text: 'Our MSK team reads the knee MRI and our Memorial IR team handles Geniculate Artery Embolization.'
+            },
+            {
+              tag: '0:12 · DIRECT LINE',
+              text: 'Zero phone-tree purgatory. Your patient comes right back to your clinic. Tap below.'
+            }
+          ]
+        }
       }
     },
     uae: {
@@ -111,7 +139,7 @@ window.RAH_DEMO = (function () {
       intervention: 'Uterine-Preserving Arterial Embolization',
       drSubspecialties: 'Body Imaging & Women’s Imaging',
       referringSpecialties: 'Obstetrics & Gynecology (OB/GYN), Women’s Health, Internal Medicine & Family Medicine',
-      modalities: 'Uterine Artery Embolization (UAE / UFE) — Minimally Invasive Arterial Embolization',
+      modalities: 'Uterine Artery Embolization (UAE / UFE): Minimally Invasive Arterial Embolization',
       howItWorks: [
         'Uterine Artery Embolization (UAE / UFE) is a minimally invasive, uterine-preserving procedure performed under imaging guidance to selectively treat symptomatic uterine fibroids.',
         'RAH Body and Women’s Imaging radiologists evaluate pelvic ultrasound and contrast pelvic MRI alongside our Interventional Radiology team to map fibroid size, location, and vascularity.',
@@ -132,7 +160,7 @@ window.RAH_DEMO = (function () {
       faqs: [
         {
           q: 'Do my fibroid patients return to my OB/GYN practice after UAE / UFE?',
-          a: 'Yes. RAH operates strictly in partnership with referring OB/GYNs and primary care physicians—patients remain anchored with your practice for ongoing gynecologic and longitudinal care.'
+          a: 'Yes. RAH operates strictly in partnership with referring OB/GYNs and primary care physicians, so patients remain anchored with your practice for ongoing gynecologic and longitudinal care.'
         },
         {
           q: 'How does RAH coordinate pelvic MRI before a UAE consultation?',
@@ -148,7 +176,7 @@ window.RAH_DEMO = (function () {
         phone: '(954) 555-0194',
         note: 'Please call our OB/GYN referral desk tomorrow morning to coordinate pelvic MRI review and UAE/UFE consultation.',
         organicPostAbove: {
-          org: 'ACOG — Clinical Practice Updates',
+          org: 'ACOG Clinical Practice Updates',
           handle: 'acog_clinical',
           initials: 'AC',
           time: '1h',
@@ -166,10 +194,10 @@ window.RAH_DEMO = (function () {
         id: 'rah_uae_01',
         campaign: 'RAH UAE / UFE OB/GYN & PCP Outreach',
         primaryText:
-          'Keep fibroid MRI & embolization hospital-backed. Partner directly with RAH’s 70+ Diagnostic & Interventional Radiologists across Memorial Healthcare System—collaborative OB/GYN co-management, never a retail clinic mill.',
-        imageLine: 'Pelvic MRI & Hospital-Backed UFE',
-        headline: 'OB/GYN–Radiology Fibroid Consults',
-        desc: 'Memorial Healthcare System · (954) 442-8346',
+          'A fibroid consult shouldn’t happen next to a dry cleaner. Give your symptomatic fibroid patients subspecialty pelvic MRI and hospital-backed UAE / UFE with RAH’s 70+ Diagnostic & Interventional Radiologists across Memorial Healthcare System, and keep them anchored with your OB/GYN practice.',
+        imageLine: 'Fibroid Care Shouldn’t Be in a Strip Mall.',
+        headline: 'Hospital-Backed OB/GYN–IR Fibroid Care',
+        desc: 'Collaborative Co-Management · (954) 442-8346',
         cta: 'Learn More',
         imageUrl: 'assets/ads/uterine-artery-embolization.jpg',
         objectPosition: '50% 16%',
@@ -177,22 +205,50 @@ window.RAH_DEMO = (function () {
           {
             imageUrl: 'assets/ads/uterine-artery-embolization.jpg',
             objectPosition: '50% 16%',
-            headline: 'Pelvic MRI + UFE Care.',
-            subline: 'Collaborative OB/GYN–DR–IR Pathway'
+            headline: 'Skip the Strip-Mall Clinic.',
+            subline: 'Hospital-Backed Pelvic MRI & UAE / UFE'
           },
           {
             imageUrl: 'assets/ads/interventional-oncology.jpg',
             objectPosition: '64% 18%',
-            headline: '70+ RAH Radiologists.',
-            subline: 'Body Imaging & IR · 6 Memorial Hospitals'
+            headline: 'Zero Referral Black Hole.',
+            subline: '73 RAH DR & IR Radiologists · 6 Memorial Hospitals'
           },
           {
             imageUrl: 'assets/ads/prostate-artery-embolization.jpg',
             objectPosition: '52% 20%',
-            headline: 'Direct Physician Line.',
-            subline: '(954) 442-8346 · Tap to Connect'
+            headline: 'Your Patients Stay Yours.',
+            subline: 'Direct OB/GYN–IR Line · (954) 442-8346'
           }
-        ]
+        ],
+        ugcReel: {
+          imageUrl: 'assets/ads/ugc-uae.png',
+          creatorHandle: 'rahrad_physicians',
+          audioLabel: 'Original Audio · South FL OB/GYN–IR',
+          likes: '1.9K',
+          comments: '94',
+          shares: '428',
+          caption:
+            'Hot take: fibroid embolization belongs in a hospital angiography suite, not next to a nail salon. Partner directly with RAH’s Women’s Imaging & IR team at Memorial.',
+          beats: [
+            {
+              tag: '0:00 · HOOK',
+              text: 'Hot take for South Florida OB/GYNs: fibroid care doesn’t belong in a strip mall.'
+            },
+            {
+              tag: '0:04 · THE PAIN',
+              text: 'Billboard clinics grab your fibroid patients, and you never see a single follow-up note.'
+            },
+            {
+              tag: '0:08 · THE FIX',
+              text: 'At RAH, 73 subspecialty radiologists pair pelvic MRI with hospital-backed UAE at Memorial.'
+            },
+            {
+              tag: '0:12 · DIRECT LINE',
+              text: 'Direct MD-to-MD consults. Full hospital safety. Your patients stay yours. Tap below.'
+            }
+          ]
+        }
       }
     }
   };
@@ -405,10 +461,324 @@ window.RAH_DEMO = (function () {
     return new URLSearchParams(window.location.search).get(name);
   }
 
+  const DEMO_STEPS = [
+    {
+      id: 'ig-feed',
+      label: 'IG Feed',
+      url: function (c) {
+        return '/?platform=instagram&igformat=feed&service=' + encodeURIComponent(c || 'gae');
+      }
+    },
+    {
+      id: 'ig-reel',
+      label: 'IG UGC Reel',
+      url: function (c) {
+        return '/?platform=instagram&igformat=reel&service=' + encodeURIComponent(c || 'gae');
+      }
+    },
+    {
+      id: 'fb-feed',
+      label: 'Facebook Feed',
+      url: function (c) {
+        return '/?platform=facebook&service=' + encodeURIComponent(c || 'gae');
+      }
+    },
+    {
+      id: 'refer',
+      label: 'Landing Page',
+      url: function (c) {
+        return '/refer?service=' + encodeURIComponent(c || 'gae');
+      }
+    },
+    {
+      id: 'outlook',
+      label: 'Outlook Email',
+      url: function (c) {
+        return '/outlook?service=' + encodeURIComponent(c || 'gae');
+      }
+    },
+    {
+      id: 'archive',
+      label: 'Legacy Content Archive',
+      url: function (c) {
+        return '/archive?service=' + encodeURIComponent(c || 'gae');
+      }
+    }
+  ];
+
+  const WAYBACK_ARCHIVE = {
+    summaryStats: [
+      { value: '4 Legacy Sites', label: 'Fibroid, Interventional Oncology, Vein & rahrad.com' },
+      { value: '13 Topics', label: 'Recovered clinical, patient-ed & awareness pages' },
+      { value: '2007 to 2025', label: 'Historical RAH web copy preserved on one page' },
+      { value: '4 Patient Stories', label: 'Archived interventional oncology outcome quotes' }
+    ],
+    siteScreenshots: [
+      {
+        id: 'shot-fibroid',
+        imageUrl: 'assets/archive/site-fibroid.png',
+        title: 'South Florida Fibroid Center',
+        sourceDomain: 'southfloridafibroidcenter.com',
+        year: '2017',
+        caption: 'Legacy homepage showcasing board-certified UFE physicians and patient navigation.'
+      },
+      {
+        id: 'shot-io',
+        imageUrl: 'assets/archive/site-io.png',
+        title: 'South Florida Interventional Oncology Center',
+        sourceDomain: 'southfloridainterventionaloncologycenter.com',
+        year: '2016',
+        caption: 'Legacy oncology microsite featuring TACE, Y-90 SIRT, and RFA.'
+      },
+      {
+        id: 'shot-vein',
+        imageUrl: 'assets/archive/site-vein.png',
+        title: 'South Florida Laser Vein Center',
+        sourceDomain: 'southfloridalaserveincenter.com',
+        year: '2007',
+        caption: 'Legacy vein microsite founded by RAH Interventional Radiologist David Epstein, M.D.'
+      }
+    ],
+    domainGroups: [
+      {
+        id: 'fibroid',
+        title: 'South Florida Fibroid Center',
+        sourceDomain: 'southfloridafibroidcenter.com',
+        years: '2011 to 2017',
+        subtitle: 'Dedicated legacy uterine fibroid microsite authored by RAH board-certified diagnostic and interventional radiologists.',
+        articles: [
+          {
+            title: 'Center Mission & Minimally Invasive Care',
+            sourceDomain: 'southfloridafibroidcenter.com',
+            year: '2017',
+            fullWidth: false,
+            paragraphs: [
+              'The physicians at the South Florida Fibroid Center were among the first physicians in the United States as well as South Florida to perform Uterine Fibroid Embolization, treating our first patient in 1998. Since that initial procedure, hundreds of women have been successfully treated for symptomatic uterine fibroids at the South Florida Fibroid Center.',
+              'All of our physicians are board certified in diagnostic radiology and have additional subspecialty fellowship training in Interventional Radiology, with many years of experience in performing minimally invasive procedures such as Uterine Fibroid Embolization.',
+              'Our doctors know that every patient and situation is unique. We spend a considerable amount of time with each patient allowing us to devise the best available treatment plan for each individual while keeping a good quality of life.'
+            ]
+          },
+          {
+            title: 'What Are Uterine Fibroids? Subtypes & Anatomy',
+            sourceDomain: 'southfloridafibroidcenter.com',
+            year: '2016',
+            fullWidth: false,
+            paragraphs: [
+              'Uterine fibroids are benign growths that develop in the muscular wall of the uterus, ranging from very tiny to the size of a cantaloupe or larger. Researchers link them to genetic predisposition and hormone stimulation. Three primary anatomic subtypes were detailed on the legacy site:',
+              'Subserosal fibroids develop under the outside covering of the uterus and expand outward through the wall, giving the uterus a knobby appearance. Pedunculated subserosal fibroids can develop a stalk or stem-like base, making ultrasound or MR imaging important to distinguish them from an ovarian mass.',
+              'Intramural fibroids develop within the uterine wall and expand inward, making the uterus feel larger than normal and causing heavier menstrual bleeding, pelvic pain, or generalized pressure. Submucosal fibroids sit just beneath the uterine lining and, even when small, can cause heavy, prolonged periods.'
+            ]
+          },
+          {
+            title: 'Uterine Fibroid Embolization (UFE): Procedure, Benefits & Risks',
+            sourceDomain: 'southfloridafibroidcenter.com',
+            year: '2015 to 2016',
+            fullWidth: false,
+            paragraphs: [
+              'Uterine fibroid embolization (UFE) blocks the arteries that supply blood to fibroids, causing them to shrink. Requiring only a tiny nick in the skin, UFE is performed by an interventional radiologist while the patient is conscious and sedated without general anesthesia.',
+              'Benefits highlighted in legacy clinical copy included minimal blood loss, shorter recovery than hysterectomy, an estimated 85 percent rate of significant reduction or complete resolution of bleeding and bulk symptoms, fibroid shrinkage of roughly half by six months, and durable treatment of all uterine fibroids at once.',
+              'Risk counseling covered catheter-site bruising or bleeding (under 1 percent), contrast allergy monitoring, passage of small fibroid tissue fragments (2 to 3 percent), early-onset menopause (1 to 5 percent, most often over age 45), and rare need for subsequent hysterectomy (under 1 percent). Legacy materials also noted FDA-cleared embolic particles and broad commercial insurance coverage.'
+            ]
+          },
+          {
+            title: 'Pre-Procedure Imaging & Patient-Friendly Particle Safety',
+            sourceDomain: 'southfloridafibroidcenter.com',
+            year: '2016',
+            fullWidth: false,
+            paragraphs: [
+              'An ultrasound or MRI diagnostic test helps the interventional radiologist confirm fibroid size, uterine anatomy, and ovarian differentiation to determine if a patient is a candidate for UFE treatment.',
+              'Addressing patient questions about embolic particle permanence, archived copy explained that the embolic particles most commonly used in UFE have carried FDA clearance for more than 20 years and have been used safely in thousands of patients without long-term complications.'
+            ]
+          },
+          {
+            title: 'Fibroid Treatment Options Compared',
+            sourceDomain: 'southfloridafibroidcenter.com',
+            year: '2016',
+            fullWidth: true,
+            paragraphs: [
+              'When symptoms develop and watchful waiting is no longer appropriate, legacy center education walked patients and referring clinicians through four treatment pathways side by side:'
+            ],
+            comparisons: [
+              {
+                name: 'Uterine Fibroid Embolization (UFE)',
+                detail: 'Non-surgical image-guided arterial embolization performed under conscious sedation. Blocks blood supply to all uterine fibroids simultaneously while preserving the uterus.'
+              },
+              {
+                name: 'Drug Therapy (NSAIDs, Oral Contraceptives & GnRH Analogues)',
+                detail: 'Often tried first for symptom relief. GnRH injections temporarily lower estrogen and shrink fibroids prior to surgery, though fibroids typically regrow within four to six months after stopping therapy.'
+              },
+              {
+                name: 'Myomectomy (Hysteroscopic, Laparoscopic, Abdominal)',
+                detail: 'Surgical removal of visible fibroids while leaving the uterus in place. Controls symptoms roughly 80 percent of the time, with 10 to 30 percent recurrence over several years and up to 4 to 6 weeks recovery for abdominal approaches.'
+              },
+              {
+                name: 'Hysterectomy',
+                detail: 'Major open or laparoscopic surgical removal of the uterus, typically involving 3 to 4 days of hospitalization and roughly six weeks average recovery for open surgery, ending future childbearing.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'io',
+        title: 'South Florida Interventional Oncology Center',
+        sourceDomain: 'southfloridainterventionaloncologycenter.com',
+        years: '2007 to 2016',
+        subtitle: 'RAH multidisciplinary image-guided cancer therapy microsite featuring TACE, Y-90 SIRT, RFA, cryoablation, and patient stories.',
+        articles: [
+          {
+            title: 'Multidisciplinary Interventional Oncology Center',
+            sourceDomain: 'southfloridainterventionaloncologycenter.com',
+            year: '2016',
+            fullWidth: false,
+            paragraphs: [
+              'The South Florida Interventional Oncology Center consists of board-certified doctors trained in minimally invasive, image-guided techniques for patients with cancer. Working alongside medical, surgical, and radiation oncologists in a multidisciplinary fashion, the team delivers individualized treatment plans using advanced CT, MRI, and ultrasound equipment.',
+              'Services encompassed ultrasound- and fluoroscopy-guided port placement as well as localized destruction of liver, lung, kidney, adrenal, soft tissue, and bone lesions via radiofrequency ablation (RFA), cryoablation, hepatic arterial chemoembolization (TACE), and selective internal radiation therapy (SIRT).'
+            ]
+          },
+          {
+            title: 'Hepatic Arterial Chemoembolization (TACE)',
+            sourceDomain: 'southfloridainterventionaloncologycenter.com',
+            year: '2016',
+            fullWidth: false,
+            paragraphs: [
+              'Chemoembolization treats primary liver cancer or metastases to the liver by exploiting the liver’s dual blood supply: normal liver tissue receives about 75 percent of its blood from the portal vein and 25 percent from the hepatic artery, whereas liver tumors receive virtually all of their blood from the hepatic artery.',
+              'By injecting concentrated chemotherapy paired with oil and embolic particles directly into the feeding artery, TACE delivers high local drug concentrations, deprives the tumor of oxygen and nutrients, traps chemotherapy inside the tumor without blood washout, and spares healthy liver tissue and systemic exposure.'
+            ]
+          },
+          {
+            title: 'Selective Internal Radiation Therapy (SIRT / Y-90)',
+            sourceDomain: 'southfloridainterventionaloncologycenter.com',
+            year: '2015',
+            fullWidth: false,
+            paragraphs: [
+              'SIRT delivers radioactive SIR-Spheres directly into tumor microvessels for non-resectable liver tumors, with radiation dosing calculated individually from each patient’s percentage of tumor involvement.',
+              'Legacy counseling outlined angiography risk rates (roughly 1 percent overall, 0.1 percent serious), expected short-term post-procedure symptoms (mild pain, low-grade fever, nausea, and gastritis prophylaxis for one month), and short-term post-treatment radiation precautions regarding prolonged close contact during the first one to two weeks.'
+            ]
+          },
+          {
+            title: 'Radiofrequency Ablation (RFA) & Cryoablation',
+            sourceDomain: 'southfloridainterventionaloncologycenter.com',
+            year: '2016',
+            fullWidth: false,
+            paragraphs: [
+              'Contrasting systemic chemotherapy with localized image-guided treatments, archived RFA pages detailed FDA-cleared thermal ablation delivered through a slender probe under radiographic guidance, causing cellular friction heat that destroys inoperable tumors in liver, lung (stage I/II), kidney, bone, adrenal, breast, and soft tissue.',
+              'RFA and cryoablation were positioned flexibly before, during, or after surgery, radiation therapy, or systemic treatment for patients who are not surgical candidates.'
+            ]
+          }
+        ],
+        patientStories: [
+          {
+            procedure: 'Radiofrequency Ablation (RFA)',
+            quote: 'They burned the spot where the cancer is, I was a little weak the next day but I felt well enough to go shopping.',
+            attribution: 'H. Chamberlain · Coral Springs, FL',
+            sourceDomain: 'southfloridainterventionaloncologycenter.com',
+            year: '2016'
+          },
+          {
+            procedure: 'Radiofrequency Ablation (RFA)',
+            quote: 'I had already been through a left lung lobectomy and right lung resection, procedure took 45 minutes. I spent the night in the hospital and went home the next day. It is extremely important for cancer patients to be informed about RFA, I want to do all I can to make others aware of the option.',
+            attribution: 'Charles Adam · Hollywood, FL',
+            sourceDomain: 'southfloridainterventionaloncologycenter.com',
+            year: '2016'
+          },
+          {
+            procedure: 'Hepatic Chemoembolization (TACE)',
+            quote: 'Once diagnosed with liver cancer I thought it was all over, but the struggle has just began, I had the opportunity for a second chance with the treatment of chemo-embolization. I have tolerated the procedure well and have become the man I once was.',
+            attribution: 'Juan Gonzalez Amador · Miami, FL',
+            sourceDomain: 'southfloridainterventionaloncologycenter.com',
+            year: '2016'
+          },
+          {
+            procedure: 'Selective Internal Radiation Therapy (SIRT)',
+            quote: 'I tolerated the procedure well. I have had multiple other procedures for my liver cancer but this was the way to go.',
+            attribution: 'J. Seaman · Ft. Lauderdale, FL',
+            sourceDomain: 'southfloridainterventionaloncologycenter.com',
+            year: '2016'
+          }
+        ]
+      },
+      {
+        id: 'vein',
+        title: 'South Florida Laser Vein Center',
+        sourceDomain: 'southfloridalaserveincenter.com',
+        years: '2007 to 2010',
+        subtitle: 'RAH legacy laser vein microsite founded by Interventional Radiologist David Epstein, M.D., focused on office-based venous diagnosis and care.',
+        articles: [
+          {
+            title: 'Office-Based Varicose & Spider Vein Evaluation',
+            sourceDomain: 'southfloridalaserveincenter.com',
+            year: '2007',
+            fullWidth: false,
+            paragraphs: [
+              'Dedicated to the diagnosis and treatment of varicose and spider veins using state-of-the-art diagnostic and therapeutic techniques, so patients who thought surgery was their only option could receive care with a trip to the office.',
+              'At the SFLVC, each patient was thoroughly evaluated by fellowship-trained vascular-interventional physicians with a careful physical examination and a high-resolution ultrasound to precisely determine the source of varicose veins before recommending an individualized treatment plan.'
+            ]
+          },
+          {
+            title: 'Venous Pathophysiology & Individualized Planning',
+            sourceDomain: 'southfloridalaserveincenter.com',
+            year: '2009',
+            fullWidth: false,
+            paragraphs: [
+              'Educational copy explained how valves in superficial, deep, and perforating leg veins normally keep blood moving upward toward the heart. When valve failure lets blood pool downward, superficial veins visibly enlarge into tortuous varicose veins or smaller spider veins.',
+              'Clinical evaluation combined medical and surgical history with focused duplex ultrasound to select from conservative care, endoluminal laser ablation, mini-phlebectomy, or sclerotherapy tailored to each patient.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'rahrad',
+        title: 'Legacy rahrad.com Archive',
+        sourceDomain: 'rahrad.com',
+        years: '2010 to 2025',
+        subtitle: 'Core Radiology Associates of Hollywood Interventional Radiology copy across three historical website eras plus verified 2023 awareness articles.',
+        articles: [
+          {
+            title: 'Interventional Radiology Definition & Multi-Era Procedure Scope',
+            sourceDomain: 'rahrad.com',
+            year: '2010 to 2025',
+            fullWidth: false,
+            paragraphs: [
+              'Interventional Radiology (abbreviated IR or VIR for vascular and interventional radiology) is a subspecialty of radiology in which minimally invasive procedures are performed using image guidance for diagnosis (such as angiogram) or treatment (such as angioplasty). Images act as road maps allowing the Interventional Radiologist to guide needles and tiny catheters through the body to target areas.',
+              'Across all three historical rahrad.com eras, core IR listings consistently featured Uterine Fibroid Embolization, Chemoembolization, Cryoablation, Radiofrequency Ablation, Varicose Vein Treatment, Angiogram, and Angioplasty alongside RAH’s affiliated Memorial Healthcare System hospitals.'
+            ]
+          },
+          {
+            title: 'National Liver & Prostate Cancer Awareness Articles',
+            sourceDomain: 'rahrad.com',
+            year: '2023',
+            fullWidth: false,
+            paragraphs: [
+              'Two RAH-attributed consumer health articles preserved from the 2023 archive highlighted early screening and preventive lifestyle education: October is National Liver Awareness Month (covering hepatic regeneration, cirrhosis progression, and fatty liver prevention) and September is National Prostate Awareness Month.',
+              'The prostate cancer awareness piece emphasized recognizing urinary warning signs, consulting a physician on PSA blood tests and digital rectal exams, and how early detection supports survival rates above 99 percent when caught early.'
+            ]
+          }
+        ]
+      }
+    ]
+  };
+
+  function getStepUrl(stepIndex, conditionKey) {
+    const total = DEMO_STEPS.length;
+    const idx = ((stepIndex % total) + total) % total;
+    return DEMO_STEPS[idx].url(conditionKey || 'gae');
+  }
+
+  function isTypingTarget(el) {
+    if (!el) return false;
+    const tag = el.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(el.isContentEditable);
+  }
+
   return {
     CONDITIONS: CONDITIONS,
     IR_PHYSICIANS: IR_PHYSICIANS,
     DEFAULT_LEADS: DEFAULT_LEADS,
+    WAYBACK_ARCHIVE: WAYBACK_ARCHIVE,
+    DEMO_STEPS: DEMO_STEPS,
+    getStepUrl: getStepUrl,
+    isTypingTarget: isTypingTarget,
     getLeads: getLeads,
     saveLead: saveLead,
     updateLeadStatus: updateLeadStatus,
